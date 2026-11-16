@@ -1,0 +1,8 @@
+# CMake 构建产物
+/build/
+
+# TouchGFX 构建产物
+/TouchGFX/build/
+
+# CubeMX 临时文件
+mx.scratch
