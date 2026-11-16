@@ -30,7 +30,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "app_freertos.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -110,7 +110,7 @@ int main(void)
   MX_ICACHE_Init();
   MX_TouchGFX_Init();
   /* USER CODE BEGIN 2 */
-
+  App_FreeRTOS_Start();
   /* USER CODE END 2 */
 
   /* Infinite loop */

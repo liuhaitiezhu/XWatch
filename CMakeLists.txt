@@ -50,11 +50,27 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
+    Core/Src/app_freertos.c
+
+    # Native FreeRTOS kernel and services, copied from ../Gwatch/FreeRTOS.
+    FreeRTOS/source/tasks.c
+    FreeRTOS/source/list.c
+    FreeRTOS/source/queue.c
+    FreeRTOS/source/event_groups.c
+    FreeRTOS/source/timers.c
+    FreeRTOS/source/stream_buffer.c
+
+    # Cortex-M33 GCC port: TrustZone and MPU disabled, FPU enabled.
+    FreeRTOS/portable/port.c
+    FreeRTOS/portable/portasm.c
+    FreeRTOS/portable/heap_4.c
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
+    FreeRTOS/include
+    FreeRTOS/portable
 )
 
 # Add project symbols (macros)
@@ -70,4 +86,12 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
     stm32cubemx
 
     # Add user defined libraries
+)
+
+add_custom_command(TARGET ${CMAKE_PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_OBJCOPY} -O ihex $<TARGET_FILE:${CMAKE_PROJECT_NAME}>
+            ${CMAKE_CURRENT_BINARY_DIR}/${CMAKE_PROJECT_NAME}.hex
+    COMMAND ${CMAKE_OBJCOPY} -O binary -S $<TARGET_FILE:${CMAKE_PROJECT_NAME}>
+            ${CMAKE_CURRENT_BINARY_DIR}/${CMAKE_PROJECT_NAME}.bin
+    COMMENT "Generating firmware HEX and BIN"
 )

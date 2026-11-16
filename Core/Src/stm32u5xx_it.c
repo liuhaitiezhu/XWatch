@@ -36,7 +36,11 @@
 
 /* Private macro -------------------------------------------------------------*/
 /* USER CODE BEGIN PM */
-
+/* Keep the generated stubs as fallbacks. The native FreeRTOS port provides
+ * the strong handlers used by the vector table. */
+#pragma weak SVC_Handler
+#pragma weak PendSV_Handler
+#pragma weak SysTick_Handler
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
