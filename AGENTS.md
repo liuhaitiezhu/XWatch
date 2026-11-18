@@ -19,7 +19,10 @@
 - `FreeRTOS/` 从 `C:\Users\1\Desktop\Gwatch\Gwatch\FreeRTOS` 复制，使用原生 FreeRTOS API，未引入 CMSIS-RTOS 包装层。
 - `Core/Src/main.c` 完成现有初始化后调用 `App_FreeRTOS_Start()`；应用任务位于 `Core/Src/app_freertos.c`。
 - `pa6_toggle`：优先级 2，栈 256 个 32 位字（1024 字节）；PA6 保留 CubeMX 的上电高电平，任务启动后首次等待 3000 ms，此后每 3000 ms 翻转一次，完整周期 6 秒。
-- `touchgfx`：优先级 1，栈 2048 个 32 位字（8192 字节）；执行现有 `MX_TouchGFX_Process()`，每轮延时 1 ms。屏幕、触摸和器件驱动不属于本次移植范围。
+- `touchgfx`：优先级 1，栈 2048 个 32 位字（8192 字节）；入口为 `TouchGFX/target/AppDisplay.cpp` 的 `App_Display_Task()`，负责 GC9A01 初始化、等待 TE、执行现有 `MX_TouchGFX_Process()` 和发送合并后的刷新区域。触摸驱动尚未接入。
 - RTOS tick 为 1 kHz、动态堆为 32 KiB、MPU/TrustZone 关闭、FPU 上下文保存开启，沿用参考项目的 `FreeRTOSConfig.h`。
-- 现有 EXTI7/EXTI15 优先级仍为 0，不可调用 FreeRTOS API（包括 `FromISR`）。需要中断通知等功能时，先向用户说明并由用户在 CubeMX 中调整相关配置。
+- 用户已通过 CubeMX 将 PB0 改为初始高电平的 GPIO `LCD_CS`、SPI1 改为软件 NSS、PA5/PB5 改为 Very High、PB15 TE 改为下降沿、EXTI15 优先级改为 5。驱动只使用这些配置，不重新初始化外设。软件 NSS 下的 `NSSPMode` 不会驱动 GPIO 片选，不应单独视为配置错误。
+- EXTI15 的 TE 通知使用默认通知槽的 bit 0（`1UL << 0`），ISR 只计数、通知；SPI 传输在显示任务中执行。EXTI7 仍为优先级 0，不可调用 FreeRTOS API（包括 `FromISR`）。
+- SPI1 的 Master Keep IO State 必须由用户在 CubeMX 开启。驱动检测到关闭时返回错误，禁止自动覆盖。TIM8 的 PSC/ARR 保持生成值，仅启动现有 PWM 并设置 CCR 以控制背光；首帧成功前背光关闭。
+- 屏幕初始化参数来源于用户提供的 `40-tft_1_28_showpic.rar` 中 `TFT==128` 分支，编写前已核对本地 GC9A01 芯片手册、T128HC-C16-08-TP 规格书和 XWatch 原理图。不要直接替换成同目录另一份 HSD 初始化参数。
 - 编译与链接检查只能证明软件构建一致性；PA6 的实际电平、3 秒间隔、调度运行及硬件稳定性仍需上板验证。

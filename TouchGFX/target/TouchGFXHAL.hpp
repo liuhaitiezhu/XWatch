@@ -51,6 +51,8 @@ public:
      */
     TouchGFXHAL(touchgfx::DMA_Interface& dma, touchgfx::LCD& display, touchgfx::TouchController& tc, uint16_t width, uint16_t height) : TouchGFXGeneratedHAL(dma, display, tc, width, height)
     {
+        pending_area = touchgfx::Rect(0, 0, 0, 0);
+        pending_transfer = false;
     }
 
     virtual void initialize();
@@ -123,6 +125,9 @@ public:
      */
     virtual void flushFrameBuffer(const touchgfx::Rect& rect);
 
+    /* One display task calls this after MX_TouchGFX_Process() returns. */
+    void transmitPendingFrame();
+
     /**
      * @fn virtual bool TouchGFXHAL::blockCopy(void* RESTRICT dest, const void* RESTRICT src, uint32_t numBytes);
      *
@@ -160,6 +165,10 @@ protected:
      * @param [in,out] adr New frame buffer address.
      */
     virtual void setTFTFrameBuffer(uint16_t* adr);
+
+private:
+    touchgfx::Rect pending_area;
+    bool pending_transfer;
 };
 
 /* USER CODE END TouchGFXHAL.hpp */

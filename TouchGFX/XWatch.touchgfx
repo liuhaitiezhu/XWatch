@@ -3,7 +3,15 @@
     "Screens": [
       {
         "Name": "screen",
-        "Components": [],
+        "Components": [
+          {
+            "Type": "Image",
+            "Name": "image1",
+            "Width": 240,
+            "Height": 240,
+            "RelativeFilename": "small version.png"
+          }
+        ],
         "Interactions": []
       }
     ],

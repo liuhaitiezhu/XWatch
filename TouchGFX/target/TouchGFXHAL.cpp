@@ -74,7 +74,7 @@ void TouchGFXHAL::setTFTFrameBuffer(uint16_t* address)
  *
  * @see flushFrameBuffer().
  */
-void TouchGFXHAL::flushFrameBuffer(const touchgfx::Rect& rect)
+vod TouchGFXHAL::flushFrameBuffer(const touchgfx::Rect& rect)
 {
     // Calling parent implementation of flushFrameBuffer(const touchgfx::Rect& rect).
     //

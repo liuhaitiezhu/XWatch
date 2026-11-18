@@ -51,6 +51,8 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
     Core/Src/app_freertos.c
+    Core/Src/bsp_gc9a01.c
+    TouchGFX/target/AppDisplay.cpp
 
     # Native FreeRTOS kernel and services, copied from ../Gwatch/FreeRTOS.
     FreeRTOS/source/tasks.c

@@ -1,0 +1,36 @@
+#ifndef BSP_GC9A01_H
+#define BSP_GC9A01_H
+
+#include <stdbool.h>
+#include "stm32u5xx_hal.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define GC9A01_WIDTH  240U
+#define GC9A01_HEIGHT 240U
+
+/* One owner: the running TouchGFX task. Does not reconfigure CubeMX settings.
+ * SPI1: 8-bit, mode 0, MSB first, software NSS, Keep IO State enabled.
+ * SPI1_TX: normal GPDMA, byte/byte, source incremented, destination fixed.
+ * PB0=CS, PA4=D/C, PA8=reset, TIM8_CH3/PC8=backlight. */
+HAL_StatusTypeDef GC9A01_Init(void);
+bool GC9A01_IsReady(void);
+
+/* pixels points to the first source pixel of this rectangle.
+ * stride is in uint16_t pixels. Source data is never modified.
+ * Pixels use DMA. The caller sleeps until SPI completion before returning;
+ * commands/parameters use polling. A failed DMA abort requires a reset. */
+HAL_StatusTypeDef GC9A01_WriteRectRGB565(uint16_t x, uint16_t y,
+                                      uint16_t width, uint16_t height,
+                                      const uint16_t *pixels, uint16_t stride);
+
+/* Operational brightness control only: keeps the generated TIM8 PSC/ARR. */
+void GC9A01_SetBacklight(bool enabled);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

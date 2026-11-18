@@ -1,7 +1,7 @@
 #include "app_freertos.h"
 
 #include "main.h"
-#include "app_touchgfx.h"
+#include "app_display.h"
 #include "FreeRTOS.h"
 #include "task.h"
 
@@ -25,19 +25,6 @@ static void PA6ToggleTask(void *argument)
     }
 }
 
-static void TouchGFXTask(void *argument)
-{
-    (void)argument;
-
-    for (;;)
-    {
-        /* The currently generated bare-metal entry processes a pending frame
-         * and returns. Keep that behavior without editing generated wrappers. */
-        MX_TouchGFX_Process();
-        vTaskDelay(pdMS_TO_TICKS(1U));
-    }
-}
-
 void App_FreeRTOS_Start(void)
 {
     /* GPIOA/PA6 is already initialized by MX_GPIO_Init(). No runtime
@@ -48,7 +35,7 @@ void App_FreeRTOS_Start(void)
         Error_Handler();
     }
 
-    if (xTaskCreate(TouchGFXTask, "touchgfx", TOUCHGFX_TASK_STACK_WORDS,
+    if (xTaskCreate(App_Display_Task, "touchgfx", TOUCHGFX_TASK_STACK_WORDS,
                     NULL, tskIDLE_PRIORITY + 1U, NULL) != pdPASS)
     {
         Error_Handler();
