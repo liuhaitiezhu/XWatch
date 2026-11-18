@@ -7,6 +7,7 @@
 #include "bsp_gc9a01.h"
 #include "app_display.h"
 #include <TouchGFXHAL.hpp>
+#include <touchgfx/hal/OSWrappers.hpp>
 #include <algorithm>
 #include <cassert>
 #include <cstdio>
@@ -19,12 +20,14 @@ static DMA_HandleTypeDef mock_dma = {};
 TIM_HandleTypeDef htim8 = {65535, 0, 0};
 uint16_t mock_framebuffer[240 * 240];
 touchgfx::HAL *touchgfx::HAL::instance = NULL;
+bool touchgfx::OSWrappers::vsync_pending = false;
 struct Packet { bool data; std::vector<uint8_t> bytes; };
 static std::vector<Packet> packets;
 static std::vector<TickType_t> delays;
 static uint32_t ipsr, irq_priority = 5, pending_te;
 static int scheduler = taskSCHEDULER_RUNNING, fail_at = -1, notify_calls;
-static bool fresh_te = true, stop_task;
+static unsigned te_waits, render_passes;
+static bool omit_next_te, exercise_display_task;
 static void *current_task;
 enum DmaMode { COMPLETE, EARLY_COMPLETE, DMA_ERROR, MISSING_CALLBACK };
 static DmaMode dma_mode = COMPLETE;
@@ -38,6 +41,7 @@ static HAL_StatusTypeDef dma_start_status = HAL_OK;
 static SemaphoreHandle_t completion_sem;
 struct StopTask {};
 struct FatalError {};
+struct DeletedTask {};
 
 static void finish_dma() {
     assert(dma_pending && std::equal(dma_snapshot.begin(),dma_snapshot.end(),dma_pending));
@@ -52,8 +56,17 @@ static void finish_dma() {
     ipsr=old_ipsr;
 }
 
+extern "C" void HAL_GPIO_EXTI_Falling_Callback(uint16_t);
+
+static void raise_te()
+{
+    assert(ipsr == 0);
+    ipsr = 1;
+    HAL_GPIO_EXTI_Falling_Callback(LCD_TE_Pin);
+    ipsr = 0;
+}
+
 extern "C" {
-void HAL_GPIO_EXTI_Falling_Callback(uint16_t);
 uint32_t __get_IPSR(void) { return ipsr; }
 void HAL_GPIO_WritePin(GPIO_TypeDef *port, uint16_t pin, GPIO_PinState state) {
     if (port==LCD_CS_GPIO_Port && pin==LCD_CS_Pin && state==GPIO_PIN_SET) { assert(!dma_pending || abort_fails); }
@@ -109,13 +122,22 @@ void HAL_NVIC_GetPriority(int irq, uint32_t, uint32_t *priority, uint32_t *sub) 
     *priority=irq_priority; *sub=0;
 }
 void Error_Handler(void) { throw FatalError(); }
+void vTaskDelete(TaskHandle_t task) { assert(task == NULL); throw DeletedTask(); }
 BaseType_t xTaskGetSchedulerState(void) { return scheduler; }
 void vTaskDelay(TickType_t ticks) { delays.push_back(ticks); }
 TaskHandle_t xTaskGetCurrentTaskHandle(void) { return current_task; }
 BaseType_t xTaskNotifyWait(uint32_t clear_entry, uint32_t clear_exit, uint32_t *value, TickType_t wait) {
-    assert(clear_entry == 0 && clear_exit == 1);
+    assert(ipsr == 0 && clear_entry == 0 && clear_exit == 1);
+    assert(!touchgfx::OSWrappers::isVSyncAvailable());
     ++notify_calls;
-    if (wait != 0 && fresh_te) { pending_te |= 1; }
+    if (wait != 0) {
+        assert(wait == 100);
+        ++te_waits;
+        if (pending_te == 0) {
+            if (omit_next_te) { omit_next_te = false; }
+            else { raise_te(); }
+        }
+    }
     *value=pending_te; pending_te &= ~clear_exit;
     return (*value != 0) ? pdTRUE : pdFALSE;
 }
@@ -123,7 +145,6 @@ BaseType_t xTaskNotifyFromISR(TaskHandle_t task, uint32_t bits, eNotifyAction ac
     assert(task == current_task && irq_priority >= 5 && bits == 1 && action == eSetBits);
     pending_te |= bits; *wake=pdTRUE; return pdTRUE;
 }
-void MX_TouchGFX_Process(void) { if (stop_task) { throw StopTask(); } }
 }
 
 static void configure_spi() {
@@ -137,6 +158,7 @@ static void reset_trace() {
     assert(!dma_pending); packets.clear(); dma_sizes.clear(); fail_at=-1;
     dma_mode=COMPLETE; dma_start_status=HAL_OK;
 }
+
 static size_t command_index(uint8_t command) {
     for (size_t i=0;i<packets.size();++i) {
         if (!packets[i].data && packets[i].bytes == std::vector<uint8_t>{command}) { return i; }
@@ -151,8 +173,74 @@ static void expect_window(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1) {
     assert(!packets[4].data && packets[4].bytes[0] == 0x2C);
 }
 
+void TouchGFXGeneratedHAL::backPorchExited()
+{
+    assert(!dma_pending && beginFrame());
+    if (exercise_display_task) {
+        switch (++render_passes) {
+        case 1:
+            reset_trace(); // Discard the black pixels sent by GC9A01_Init().
+            assert(g_app_display_status.frames_transferred == 0 && htim8.CCR == 0);
+            mock_framebuffer[0] = 0xF81F;
+            mock_framebuffer[GC9A01_WIDTH * GC9A01_HEIGHT - 1] = 0x07E0;
+            flushFrameBuffer();
+            assert(packets.empty());
+            raise_te(); // An edge during drawing must not start a late transfer.
+            omit_next_te = true;
+            break;
+        case 2: {
+            assert(g_app_display_status.te_timeouts == 1);
+            assert(g_app_display_status.frames_transferred == 1 && htim8.CCR == 65535);
+            expect_window(0, 0, 239, 239);
+            assert(dma_sizes == std::vector<uint16_t>(12, 9600));
+            assert(packets[5].bytes[0] == 0xF8 && packets[5].bytes[1] == 0x1F);
+            const auto& last_block = packets.back().bytes;
+            assert(last_block[last_block.size() - 2] == 0x07 && last_block.back() == 0xE0);
+            reset_trace();
+            mock_framebuffer[0] = 0x001F;
+            flushFrameBuffer(touchgfx::Rect(0, 0, 1, 1));
+            break;
+        }
+        case 3:
+            assert(g_app_display_status.frames_transferred == 2);
+            expect_window(0, 0, 0, 0);
+            assert((packets[5].bytes == std::vector<uint8_t>{0x00, 0x1F}));
+            break;
+        default:
+            assert(false);
+        }
+    }
+    endFrame();
+}
+
+extern "C" void MX_TouchGFX_Process(void)
+{
+    auto& hal = *static_cast<TouchGFXGeneratedHAL*>(touchgfx::HAL::getInstance());
+    assert(touchgfx::OSWrappers::isVSyncAvailable());
+    hal.backPorchExited();
+    assert(!touchgfx::OSWrappers::isVSyncAvailable());
+    if (render_passes == 3) { throw StopTask(); }
+}
+
 int main() {
     configure_spi();
+    irq_priority = 4;
+    try { App_Display_Task(NULL); assert(false); } catch (const DeletedTask &) {}
+    assert(g_app_display_status.invalid_priority_irq == LCD_TE_EXTI_IRQn);
+    assert(g_app_display_status.last_status == HAL_ERROR);
+    assert(g_app_display_status.initialized == 0 && g_gc9a01_init_stage == GC9A01_INIT_NOT_STARTED);
+    assert(packets.empty() && htim8.CCR == 0);
+
+    irq_priority = 5;
+    dma_mode = MISSING_CALLBACK;
+    try { App_Display_Task(NULL); assert(false); } catch (const DeletedTask &) {}
+    assert(g_app_display_status.invalid_priority_irq == 0);
+    assert(g_app_display_status.last_status == HAL_TIMEOUT);
+    assert(g_app_display_status.initialized == 0 && g_gc9a01_init_stage == GC9A01_INIT_CLEAR_DMA);
+    assert(htim8.CCR == 0 && !dma_pending);
+    reset_trace();
+    delays.clear();
+
     const SPI_InitTypeDef generated = hspi1.Init;
     hspi1.Init.MasterKeepIOState=0;
     assert(GC9A01_Init() == HAL_ERROR && packets.empty() && delays.empty());
@@ -166,6 +254,7 @@ int main() {
     assert(GC9A01_Init()==HAL_ERROR && mock_dma.Init.SrcDataWidth==4 && packets.empty());
     configure_spi(); const DMA_InitTypeDef generated_dma=mock_dma.Init;
     assert(GC9A01_Init() == HAL_OK && GC9A01_IsReady());
+    assert(g_gc9a01_init_stage == GC9A01_INIT_READY);
     assert(std::memcmp(&generated,&hspi1.Init,sizeof(generated)) == 0);
     assert(htim8.PSC == 0 && htim8.ARR == 65535 && htim8.CCR == 0);
     assert((delays == std::vector<TickType_t>{100,100,100,120,20}));
@@ -220,45 +309,45 @@ int main() {
     reset_trace(); pending_te=1;
     const int old_notifies=notify_calls;
     assert(GC9A01_WriteRectRGB565(0,0,2,2,pixels,3)==HAL_OK && pending_te==1 && notify_calls==old_notifies);
-    reset_trace(); pending_te=1; fresh_te=false; notify_calls=0;
-    assert(!App_Display_WaitForTE(100) && notify_calls == 2 && pending_te == 0);
-    fresh_te=true;
-    assert(App_Display_WaitForTE(100));
-
     touchgfx::DMA_Interface dma; touchgfx::LCD lcd; touchgfx::TouchController touch;
     TouchGFXHAL hal(dma,lcd,touch,240,240); hal.initialize();
-    int task_marker=0; current_task=&task_marker; stop_task=true;
+    int task_marker=0; current_task=&task_marker;
+    exercise_display_task = true;
     try { App_Display_Task(NULL); assert(false); } catch (const StopTask &) {}
-    stop_task=false; reset_trace();
-    ipsr=1;
+    exercise_display_task = false;
+    assert(te_waits == 4 && render_passes == 3); // Three edges and one timeout.
+    reset_trace();
     const uint32_t old_te=g_app_display_status.te_events;
-    HAL_GPIO_EXTI_Falling_Callback(LCD_TE_Pin);
-    assert(g_app_display_status.te_events == old_te+1 && packets.empty() && hal.vsyncs == 1);
-    ipsr=0;
+    const uint32_t old_vsyncs = hal.vsyncs;
+    raise_te();
+    assert(g_app_display_status.te_events == old_te+1 && packets.empty() && hal.vsyncs == old_vsyncs+1);
     for (uint32_t i=0;i<240U*240U;++i) { mock_framebuffer[i]=uint16_t(i); }
     hal.flushFrameBuffer(touchgfx::Rect(-5,-6,8,10));
     hal.flushFrameBuffer(touchgfx::Rect(3,4,2,2));
     assert(packets.empty()); // Drawing callbacks defer all physical transfers.
-    pending_te=1; fresh_te=false; hal.transmitPendingFrame();
-    assert(packets.empty()); // A stale TE cannot authorize a frame.
-    fresh_te=true; hal.transmitPendingFrame();
+    hal.backPorchExited();
     expect_window(0,0,4,5);
     assert(packets[5].bytes[10] == uint8_t(mock_framebuffer[240]>>8));
     assert(packets[5].bytes[11] == uint8_t(mock_framebuffer[240]));
     assert(htim8.CCR == 65535 && htim8.ARR == 65535 && htim8.PSC == 0);
-    reset_trace(); hal.transmitPendingFrame(); assert(packets.empty());
+    reset_trace();
+    const int waits_before_empty_frame = notify_calls;
+    touchgfx::OSWrappers::signalVSync();
+    hal.backPorchExited();
+    assert(!touchgfx::OSWrappers::isVSyncAvailable());
+    assert(notify_calls == waits_before_empty_frame && packets.empty());
 
     hal.flushFrameBuffer(touchgfx::Rect(239,239,20,20));
-    fail_at=5; hal.transmitPendingFrame();
+    fail_at=5; hal.backPorchExited();
     assert(htim8.CCR == 0 && g_app_display_status.spi_errors == 1);
-    reset_trace(); hal.transmitPendingFrame();
+    reset_trace(); hal.backPorchExited();
     expect_window(239,239,239,239);
     assert(packets[5].bytes.size() == 2 && htim8.CCR == 65535);
     reset_trace(); hal.flushFrameBuffer(touchgfx::Rect(300,300,10,10));
-    hal.transmitPendingFrame(); assert(packets.empty());
+    hal.backPorchExited(); assert(packets.empty());
     lcd.stride=479; hal.flushFrameBuffer(touchgfx::Rect(0,0,1,1));
-    hal.transmitPendingFrame(); assert(packets.empty() && g_app_display_status.last_status == HAL_ERROR);
-    lcd.stride=480; hal.transmitPendingFrame(); assert(!packets.empty());
+    hal.backPorchExited(); assert(packets.empty() && g_app_display_status.last_status == HAL_ERROR);
+    lcd.stride=480; hal.backPorchExited(); assert(!packets.empty());
     assert(std::memcmp(&generated,&hspi1.Init,sizeof(generated)) == 0);
     assert(std::memcmp(&generated_dma,&mock_dma.Init,sizeof(generated_dma))==0);
     reset_trace(); dma_mode=MISSING_CALLBACK; abort_fails=true;
@@ -267,5 +356,5 @@ int main() {
     assert(GC9A01_WriteRectRGB565(0,0,2,2,pixels,3)==HAL_ERROR && packets.size()==old_packets);
     assert(GC9A01_Init()==HAL_ERROR && packets.size()==old_packets);
     assert(std::equal(dma_snapshot.begin(),dma_snapshot.end(),dma_pending));
-    std::puts("PASS: DMA stripes/tails, buffer lifetime, early/error/missing callbacks, abort/retry, stale events, TE isolation, RGB565/window/stride and deferred regions; CubeMX settings preserved.");
+    std::puts("PASS: one TE wait per frame, send before drawing, timeout and retry, region merging, RGB565, and DMA recovery.");
 }

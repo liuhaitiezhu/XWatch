@@ -19,7 +19,8 @@ if not gcc or not gxx:
 out = root / "build" / "tests" / "display"
 out.mkdir(parents=True, exist_ok=True)
 includes = ["-I" + str(root / name) for name in
-            ("tests/display/fakes", "Core/Inc", "TouchGFX/target")]
+            ("tests/display/fakes", "Core/Inc", "TouchGFX/target",
+             "Middlewares/ST/touchgfx/framework/include")]
 sources = ["Core/Src/bsp_gc9a01.c", "TouchGFX/target/TouchGFXHAL.cpp",
            "TouchGFX/target/AppDisplay.cpp", "tests/display/test_display.cpp"]
 objects = []

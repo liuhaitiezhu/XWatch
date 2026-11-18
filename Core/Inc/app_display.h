@@ -1,7 +1,6 @@
 #ifndef APP_DISPLAY_H
 #define APP_DISPLAY_H
 
-#include <stdbool.h>
 #include <stdint.h>
 #include "stm32u5xx_hal.h"
 
@@ -17,14 +16,12 @@ typedef struct
     uint32_t frames_transferred;
     uint32_t spi_errors;
     HAL_StatusTypeDef last_status;
+    int32_t invalid_priority_irq; /* Zero unless an IRQ priority is rejected. */
 } App_DisplayStatus;
 
 /* Debugger-visible diagnostics. initialized does not prove physical display output. */
 extern volatile App_DisplayStatus g_app_display_status;
 void App_Display_Task(void *argument);
-
-/* Display task only. Discards an old TE notification before waiting for a new one. */
-bool App_Display_WaitForTE(uint32_t timeout_ms);
 
 #ifdef __cplusplus
 }

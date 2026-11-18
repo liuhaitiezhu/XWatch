@@ -11,9 +11,14 @@ screenViewBase::screenViewBase()
     __background.setColor(touchgfx::Color::getColorFromRGB(0, 0, 0));
     add(__background);
 
-    image1.setXY(0, 0);
+    scrollableContainer1.setPosition(0, 0, 240, 240);
+    scrollableContainer1.setScrollbarsColor(touchgfx::Color::getColorFromRGB(0, 0, 0));
+    scrollableContainer1.setScrollbarsAlpha(255);
+    image1.setXY(0, 166);
     image1.setBitmap(touchgfx::Bitmap(BITMAP_SMALL_VERSION_ID));
-    add(image1);
+    scrollableContainer1.add(image1);
+
+    add(scrollableContainer1);
 }
 
 screenViewBase::~screenViewBase()

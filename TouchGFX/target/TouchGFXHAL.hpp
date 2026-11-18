@@ -51,8 +51,6 @@ public:
      */
     TouchGFXHAL(touchgfx::DMA_Interface& dma, touchgfx::LCD& display, touchgfx::TouchController& tc, uint16_t width, uint16_t height) : TouchGFXGeneratedHAL(dma, display, tc, width, height)
     {
-        pending_area = touchgfx::Rect(0, 0, 0, 0);
-        pending_transfer = false;
     }
 
     virtual void initialize();
@@ -96,21 +94,19 @@ public:
 
     virtual bool beginFrame();
 
-    virtual void endFrame();
+    void endFrame() override;
+
+    void backPorchExited() override;
 
     /**
      * @fn virtual void TouchGFXHAL::flushFrameBuffer();
      *
      * @brief This function is called whenever the framework has performed a complete draw.
      *
-     * This specialization is only in place to keep compilers happy. Base impl. will call the
-     * Rect version.
+     * Queue the entire framebuffer for the display task.
      * @see HAL::flushFrameBuffer
      */
-    virtual void flushFrameBuffer()
-    {
-        TouchGFXGeneratedHAL::flushFrameBuffer();
-    }
+    virtual void flushFrameBuffer();
 
     /**
      * @fn virtual void TouchGFXHAL::flushFrameBuffer(const Rect& rect);
@@ -124,9 +120,6 @@ public:
      * @see flushFrameBuffer().
      */
     virtual void flushFrameBuffer(const touchgfx::Rect& rect);
-
-    /* One display task calls this after MX_TouchGFX_Process() returns. */
-    void transmitPendingFrame();
 
     /**
      * @fn virtual bool TouchGFXHAL::blockCopy(void* RESTRICT dest, const void* RESTRICT src, uint32_t numBytes);
@@ -168,7 +161,6 @@ protected:
 
 private:
     touchgfx::Rect pending_area;
-    bool pending_transfer;
 };
 
 /* USER CODE END TouchGFXHAL.hpp */

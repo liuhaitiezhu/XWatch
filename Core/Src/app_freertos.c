@@ -2,12 +2,17 @@
 
 #include "main.h"
 #include "app_display.h"
+#include "bsp_cst816d.h"
 #include "FreeRTOS.h"
 #include "task.h"
 
 #define PA6_TASK_STACK_WORDS       256U
 #define TOUCHGFX_TASK_STACK_WORDS  2048U
+#define TOUCH_TASK_STACK_WORDS      384U
 #define PA6_TOGGLE_PERIOD_MS       3000U
+
+static StackType_t touch_stack[TOUCH_TASK_STACK_WORDS];
+static StaticTask_t touch_task;
 
 static void PA6ToggleTask(void *argument)
 {
@@ -41,6 +46,8 @@ void App_FreeRTOS_Start(void)
         Error_Handler();
     }
 
+    (void)xTaskCreateStatic(CST816D_Task, "cst816d", TOUCH_TASK_STACK_WORDS,
+                            NULL, tskIDLE_PRIORITY + 1U, touch_stack, &touch_task);
     vTaskStartScheduler();
 
     /* Scheduler startup can return if the Idle/Timer task cannot be created. */

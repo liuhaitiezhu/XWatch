@@ -5,11 +5,24 @@
         "Name": "screen",
         "Components": [
           {
-            "Type": "Image",
-            "Name": "image1",
+            "Type": "ScrollableContainer",
+            "Name": "scrollableContainer1",
             "Width": 240,
             "Height": 240,
-            "RelativeFilename": "small version.png"
+            "HorizontalScrollEnabled": true,
+            "VerticalScrollEnabled": true,
+            "ScrollbarsVisibleOnPressed": true,
+            "ScrollbarsAlpha": 255,
+            "Components": [
+              {
+                "Type": "Image",
+                "Name": "image1",
+                "Y": 166,
+                "Width": 240,
+                "Height": 240,
+                "RelativeFilename": "small version.png"
+              }
+            ]
           }
         ],
         "Interactions": []

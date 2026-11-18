@@ -25,7 +25,7 @@
 
 SPI1 使用主机、只发、8 位、Mode 0、MSB first、软件 NSS，保持现有 /2、80 MHz。软件 NSS 下 PB0 不再由 SPI 硬件驱动，因此生成代码里 `NSSPMode=ENABLE` 不会在 PB0 上产生 NSS 脉冲。
 
-**Master Keep IO State 已由用户在 CubeMX 开启。** 命令和参数仍调用阻塞 `HAL_SPI_Transmit()`，像素使用 `HAL_SPI_Transmit_DMA()`；CS 在完整像素流期间保持低。普通 HAL DMA 每块完成后仍会关闭 SPI，Keep IO State 用于保持块间 SCK 等输出状态；DMA 并不表示 SPI 常开。驱动仅检查该配置，不调用 `HAL_SPI_Init()` 或修改 SPI/GPIO 初始化。关闭时 `GC9A01_Init()` 返回 `HAL_ERROR`，显示任务记录状态并进入 `Error_Handler()`。
+**Master Keep IO State 已由用户在 CubeMX 开启。** 命令和参数仍调用阻塞 `HAL_SPI_Transmit()`，像素使用 `HAL_SPI_Transmit_DMA()`；CS 在完整像素流期间保持低。普通 HAL DMA 每块完成后仍会关闭 SPI，Keep IO State 用于保持块间 SCK 等输出状态；DMA 并不表示 SPI 常开。驱动仅检查该配置，不调用 `HAL_SPI_Init()` 或修改 SPI/GPIO 初始化。关闭时 `GC9A01_Init()` 返回 `HAL_ERROR`，显示任务记录状态后删除自身，PA6 任务可以继续运行。
 
 用户生成的 DMA 硬件优先级为 Low priority / Mid weight，当前只有此 DMA 通道时可以保留，不必强行改成 Low weight。`MX_GPDMA1_Init()` 在 `MX_SPI1_Init()` 前执行；生成代码使用 `__HAL_LINKDMA()` 将该通道关联至 `hspi1.hdmatx`。DMA 字节宽度、方向、源递增、目标固定和普通模式由驱动只读检查，未匹配时拒绝初始化。
 
@@ -40,19 +40,19 @@ TIM8 的现有理论 PWM 频率为 160 MHz / 65536 ≈ 2441.4 Hz。驱动不修�
 3. 驱动保持背光关闭，按例程的复位时序发送模组参数，设置 `3A=05`（RGB565）及 `36=08`（例程方向/BGR）。省略例程开头多余的 `11h/05h`：11h 没有参数；保留一次 Sleep Out 和例程的 120 ms 延时。
 4. 将例程的 `34h`（TE off）改为 `BA=00`、`35=00`，得到垂直消隐正脉冲；下降沿进入扫描。背光关闭时清黑 GRAM，再发送 Display On。
 5. TE ISR 调用 `vSync()` 并以通知 bit 0 唤醒显示任务，不执行 SPI、I2C、绘图或等待。现有 EXTI7 优先级 0 不调用 RTOS API。
-6. 显示任务收到新 TE 后，在任务上下文调用 `OSWrappers::signalVSync()` 和 `MX_TouchGFX_Process()`。生成器保留 NoOS：其标志只由这个任务访问，硬件 ISR 只使用原生 FreeRTOS 通知。
-7. `TouchGFXHAL::flushFrameBuffer(rect)` 通知父类并收集合并后的有效区域，不在绘图尚未结束时发送。
-8. `MX_TouchGFX_Process()` 返回后调用 `transmitPendingFrame()`。先丢弃旧通知、等待绘图结束后的新 TE，再设置 2A/2B/2C 窗口。按实际 stride 最多打包 20 行到独立的 9600 字节静态缓冲区，RGB565 高字节先发；不修改帧缓冲。每块不超过 9600 字节，避免 8 位 HAL DMA 接口的 65535 字节单次长度限制；不足 20 行的尾块按实际长度发送。
+6. 显示任务清掉积压的 TE 通知，等待一个新边沿，在任务上下文调用 `OSWrappers::signalVSync()` 和 `MX_TouchGFX_Process()`。NoOS 的 VSync 标志只在显示任务中访问。
+7. 生成入口调用 `TouchGFXHAL::backPorchExited()` 时，适配层先发送上一轮已绘制的待发区域。驱动设置 2A/2B/2C 窗口，按帧缓冲的实际行跨度读取 RGB565 像素，复制到独立的静态缓冲区，高字节先发。每块最多 20 行、9600 字节，低于 8 位 HAL DMA 接口的 65535 字节上限，尾块按实际长度发送。
+8. 发送结束或当前无待发区域时，调用父类的 `backPorchExited()` 让引擎绘制。`flushFrameBuffer(rect)` 调用父类并裁剪、合并待发区域，整屏刷新的无参回调也走这条路径。生成的 `endFrame()` 完成帧收尾。首次 TE 负责绘制，随后每次 TE 可以先送上一帧再画下一帧。
 9. 显示任务发起 DMA 后，阻塞等待独立的静态二值信号量，CPU 可调度其他任务或进入 Idle。只有 `HAL_SPI_TxCpltCallback()` 到达后才复用打包缓冲区；这版 HAL 的普通 DMA 完成回调发生在 SPI EOT 之后，而不是 DMA 通道刚填完 FIFO 时。DMA/SPI 错误回调也通过同一信号量报告失败。该信号量不占用 TE 的通知 bit 0。
-10. 成功后清除待传输区域并开启背光。TE 等待超过 100 ms 时保留区域，后续重试，不进行未同步发送。DMA 等待超过 100 ms、启动失败或收到错误回调时，先在任务中调用阻塞 `HAL_SPI_Abort()` 并确认 DMA 已回到 Ready，再释放 CS、允许缓冲区复用。若不能确认中止完成，锁定缓冲区、将驱动标记为未就绪，后续写入被拒绝，需要复位恢复，避免 DMA 仍读内存时覆盖它。
+10. 成功后清除待传输区域并开启背光。TE 等待超过 100 ms 或传输返回失败时保留该区域，下一次有效 TE 可重试。DMA 等待超过 100 ms、启动失败或收到错误回调时，在任务中调用阻塞 `HAL_SPI_Abort()` 并检查 DMA 是否回到 Ready。中止成功后可以复用缓冲区。若不能确认中止完成，锁定缓冲区、将驱动标记为未就绪，后续写入被拒绝，需要复位恢复。
 
 本实现沿用当前的单全帧缓冲、命令轮询和像素普通 DMA；DMA 配置由用户通过 CubeMX 生成。首次清黑同样使用像素 DMA。刷新速度由 TE、绘图、传输共同决定；当前页面为 landscape，和 HAL 的方形屏默认方向一致。后续 Designer 切换方向时，需要重新核对 `nativeDisplayOrientation` 与 `DISPLAY_ROTATION`，不能套用其他项目的 portrait 设置。
 
 ## 验证与上板观察
 
-- `py tests/run_display_tests.py`：用主机 HAL/RTOS/框架替身编译实际驱动与适配层，验证 RGB565、窗口、stride、20 行分块和尾块、DMA 读取期间缓冲区保持不变、提前/错误/丢失回调、中止与重试、中止失败锁定、旧信号量丢弃、TE 通知隔离、绘图后区域合并、ISR 不发像素及配置不被覆盖。
+- `py tests/run_display_tests.py` 用主机 HAL、RTOS 和框架替身编译实际驱动与适配层，验证每帧一次阻塞等 TE、同一次 TE 先送屏再绘制、首帧背光、区域合并、RGB565、DMA 完成与异常恢复。
 - `cmake --build --preset Debug --parallel 4` 和 Release 构建生成 `build/<配置>/XWatch.elf/.hex/.bin`。构建时须使用 STM32 ARM 工具链，并将其 bin 置于 PATH 前端，避免选到宿主汇编器。
-- 调试器可查看 `g_app_display_status`：`initialized`、`te_events`、`te_timeouts`、`frames_transferred`、`spi_errors`、`last_status`。
+- 调试器可查看 `g_app_display_status` 中的 `initialized`、`te_events`、`te_timeouts`、`frames_transferred`、`spi_errors`、`last_status` 和 `invalid_priority_irq`。 `g_gc9a01_init_stage` 记录驱动最后进入的初始化阶段。
 - `initialized=1` 仅表示软件初始化调用完成；`te_events` 持续增长表示收到了 TE 回调；`frames_transferred` 表示 HAL 发送返回成功。以上均不能代替屏幕肉眼结果、SPI/TE 波形、板级连线和长时间运行验证。
-- 若 `initialized=0` 且停在 `Error_Handler()`，先检查 Master Keep IO State 与生成代码、SPI 状态和 TE IRQ 优先级；不要在驱动中暗改配置。
-- 本次没有烧录或实板验证。触摸没有接入，屏幕显示成功不代表触摸可用，也不宣称已经证明无撕裂。
+- 显示初始化失败时，`invalid_priority_irq` 非零表示该 IRQ 的抢占优先级未通过检查。驱动进入初始化后，可将 `g_gc9a01_init_stage` 与 `last_status` 对照，区分配置检查、PWM、SPI 命令以及启动清屏 DMA 等阶段。
+- 显示侧实板波形和撕裂情况待记录。触摸的接入与验证见 [CST816D 开发记录](development/cst816d.md)。

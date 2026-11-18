@@ -61,6 +61,7 @@ static const LCD_InitCommand init_commands[] =
     {0x21, 0, {0}}
 };
 
+volatile GC9A01_InitStage g_gc9a01_init_stage = GC9A01_INIT_NOT_STARTED;
 static bool lcd_ready;
 /* One staging buffer. It is not reused until SPI's EOT completion callback,
  * or a successful blocking abort, has ended the DMA read of this memory. */
@@ -183,6 +184,7 @@ bool GC9A01_IsReady(void)
 HAL_StatusTypeDef GC9A01_Init(void)
 {
     lcd_ready = false;
+    g_gc9a01_init_stage = GC9A01_INIT_VALIDATE_CONFIG;
     /* Refuse conflicting CubeMX settings; never silently fix them here.
      * NSSPMode is irrelevant with software NSS and GPIO-controlled CS. */
     if (__get_IPSR() != 0U || xTaskGetSchedulerState() != taskSCHEDULER_RUNNING ||
@@ -206,13 +208,16 @@ HAL_StatusTypeDef GC9A01_Init(void)
     }
     if (dma_completion == NULL)
     {
+        g_gc9a01_init_stage = GC9A01_INIT_CREATE_DMA_SEMAPHORE;
         dma_completion = xSemaphoreCreateBinaryStatic(&dma_completion_storage);
         if (dma_completion == NULL) { return HAL_ERROR; }
     }
 
+    g_gc9a01_init_stage = GC9A01_INIT_START_PWM;
     GC9A01_SetBacklight(false);
     HAL_StatusTypeDef status = HAL_TIM_PWM_Start(&htim8, TIM_CHANNEL_3);
     if (status != HAL_OK) { return status; }
+    g_gc9a01_init_stage = GC9A01_INIT_RESET_PANEL;
     lcd_release();
     HAL_GPIO_WritePin(LCD_NRST_GPIO_Port, LCD_NRST_Pin, GPIO_PIN_SET);
     vTaskDelay(pdMS_TO_TICKS(100U));
@@ -221,6 +226,7 @@ HAL_StatusTypeDef GC9A01_Init(void)
     HAL_GPIO_WritePin(LCD_NRST_GPIO_Port, LCD_NRST_Pin, GPIO_PIN_SET);
     vTaskDelay(pdMS_TO_TICKS(100U));
 
+    g_gc9a01_init_stage = GC9A01_INIT_SEND_COMMANDS;
     for (size_t i = 0; i < sizeof(init_commands) / sizeof(init_commands[0]); ++i)
     {
         status = lcd_command(init_commands[i].command, init_commands[i].data,
@@ -232,8 +238,10 @@ HAL_StatusTypeDef GC9A01_Init(void)
     vTaskDelay(pdMS_TO_TICKS(120U));
 
     /* Clear GRAM while the display/backlight are off, avoiding random startup pixels. */
+    g_gc9a01_init_stage = GC9A01_INIT_SET_CLEAR_WINDOW;
     status = lcd_begin_pixels(0U, 0U, GC9A01_WIDTH, GC9A01_HEIGHT);
     if (status != HAL_OK) { return status; }
+    g_gc9a01_init_stage = GC9A01_INIT_CLEAR_DMA;
     memset(pixel_bytes, 0, sizeof(pixel_bytes));
     for (uint16_t row = 0; row < GC9A01_HEIGHT && status == HAL_OK; row += LCD_DMA_ROWS)
     {
@@ -244,10 +252,12 @@ HAL_StatusTypeDef GC9A01_Init(void)
     lcd_release();
     if (status != HAL_OK) { return status; }
 
+    g_gc9a01_init_stage = GC9A01_INIT_DISPLAY_ON;
     status = lcd_command(0x29, NULL, 0U);
     if (status != HAL_OK) { return status; }
     vTaskDelay(pdMS_TO_TICKS(20U));
     lcd_ready = true;
+    g_gc9a01_init_stage = GC9A01_INIT_READY;
     /* First successful TouchGFX frame turns the backlight on. */
     return HAL_OK;
 }

@@ -11,6 +11,23 @@ extern "C" {
 #define GC9A01_WIDTH  240U
 #define GC9A01_HEIGHT 240U
 
+typedef enum
+{
+    GC9A01_INIT_NOT_STARTED,
+    GC9A01_INIT_VALIDATE_CONFIG,
+    GC9A01_INIT_CREATE_DMA_SEMAPHORE,
+    GC9A01_INIT_START_PWM,
+    GC9A01_INIT_RESET_PANEL,
+    GC9A01_INIT_SEND_COMMANDS,
+    GC9A01_INIT_SET_CLEAR_WINDOW,
+    GC9A01_INIT_CLEAR_DMA,
+    GC9A01_INIT_DISPLAY_ON,
+    GC9A01_INIT_READY
+} GC9A01_InitStage;
+
+/* The last stage entered, retained if initialization fails. */
+extern volatile GC9A01_InitStage g_gc9a01_init_stage;
+
 /* One owner: the running TouchGFX task. Does not reconfigure CubeMX settings.
  * SPI1: 8-bit, mode 0, MSB first, software NSS, Keep IO State enabled.
  * SPI1_TX: normal GPDMA, byte/byte, source incremented, destination fixed.

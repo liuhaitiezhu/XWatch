@@ -51,6 +51,7 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
     Core/Src/app_freertos.c
+    Core/Src/bsp_cst816d.c
     Core/Src/bsp_gc9a01.c
     TouchGFX/target/AppDisplay.cpp
 

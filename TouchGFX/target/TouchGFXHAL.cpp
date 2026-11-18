@@ -24,6 +24,9 @@
 
 /* USER CODE BEGIN TouchGFXHAL.cpp */
 
+#include "app_display.h"
+#include "bsp_gc9a01.h"
+
 using namespace touchgfx;
 
 void TouchGFXHAL::initialize()
@@ -67,6 +70,11 @@ void TouchGFXHAL::setTFTFrameBuffer(uint16_t* address)
     TouchGFXGeneratedHAL::setTFTFrameBuffer(address);
 }
 
+void TouchGFXHAL::flushFrameBuffer()
+{
+    flushFrameBuffer(Rect(0, 0, GC9A01_WIDTH, GC9A01_HEIGHT));
+}
+
 /**
  * This function is called whenever the framework has performed a partial draw.
  *
@@ -74,19 +82,10 @@ void TouchGFXHAL::setTFTFrameBuffer(uint16_t* address)
  *
  * @see flushFrameBuffer().
  */
-vod TouchGFXHAL::flushFrameBuffer(const touchgfx::Rect& rect)
+void TouchGFXHAL::flushFrameBuffer(const touchgfx::Rect& rect)
 {
-    // Calling parent implementation of flushFrameBuffer(const touchgfx::Rect& rect).
-    //
-    // To overwrite the generated implementation, omit the call to the parent function
-    // and implement the needed functionality here.
-    // Please note, HAL::flushFrameBuffer(const touchgfx::Rect& rect) must
-    // be called to notify the touchgfx framework that flush has been performed.
-    // To calculate the start address of rect,
-    // use advanceFrameBufferToRect(uint8_t* fbPtr, const touchgfx::Rect& rect)
-    // defined in TouchGFXGeneratedHAL.cpp
-
     TouchGFXGeneratedHAL::flushFrameBuffer(rect);
+    pending_area.expandToFit(rect & Rect(0, 0, GC9A01_WIDTH, GC9A01_HEIGHT));
 }
 
 bool TouchGFXHAL::blockCopy(void* RESTRICT dest, const void* RESTRICT src, uint32_t numBytes)
@@ -156,6 +155,43 @@ bool TouchGFXHAL::beginFrame()
 void TouchGFXHAL::endFrame()
 {
     TouchGFXGeneratedHAL::endFrame();
+}
+
+void TouchGFXHAL::backPorchExited()
+{
+    // NoOS calls this in the display task after TE. Send the previous changes
+    // before the engine can write to the single framebuffer again.
+    if (!pending_area.isEmpty())
+    {
+        const uint16_t* framebuffer = getTFTFrameBuffer();
+        const uint16_t stride_bytes = lcd().framebufferStride();
+        if (framebuffer == nullptr || stride_bytes < GC9A01_WIDTH * sizeof(uint16_t) ||
+            stride_bytes % sizeof(uint16_t) != 0U)
+        {
+            g_app_display_status.last_status = HAL_ERROR;
+        }
+        else
+        {
+            const uint16_t stride_pixels = stride_bytes / sizeof(uint16_t);
+            const uint16_t* pixels = framebuffer + pending_area.y * stride_pixels + pending_area.x;
+            const HAL_StatusTypeDef status = GC9A01_WriteRectRGB565(
+                pending_area.x, pending_area.y, pending_area.width, pending_area.height,
+                pixels, stride_pixels);
+            g_app_display_status.last_status = status;
+            if (status == HAL_OK)
+            {
+                pending_area = Rect();
+                ++g_app_display_status.frames_transferred;
+            }
+            else
+            {
+                ++g_app_display_status.spi_errors;
+            }
+            GC9A01_SetBacklight(status == HAL_OK);
+        }
+    }
+
+    TouchGFXGeneratedHAL::backPorchExited();
 }
 
 /* USER CODE END TouchGFXHAL.cpp */
