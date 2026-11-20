@@ -6,7 +6,16 @@
 #include <touchgfx/hal/Types.hpp>
 #include <touchgfx/Bitmap.hpp>
 
-const uint16_t BITMAP_SMALL_VERSION_ID = 0;
+const uint16_t BITMAP_ATMOSPHERIC_PRESSURE_ID = 0;
+const uint16_t BITMAP_BATTERY_MONITOR_ID = 1;
+const uint16_t BITMAP_BLUETOOTH_SETTINGS_ID = 2;
+const uint16_t BITMAP_HEART_RATE_SPO2_ID = 3;
+const uint16_t BITMAP_PASSWORD_SETTINGS_ID = 4;
+const uint16_t BITMAP_SETTINGS_ID = 5;
+const uint16_t BITMAP_SMALL_VERSION_ID = 6;
+const uint16_t BITMAP_SPORT_STEPS_ID = 7;
+const uint16_t BITMAP_TEMPERATURE_HUMIDITY_ID = 8;
+const uint16_t BITMAP_TIMER_ID = 9;
 
 namespace BitmapDatabase
 {

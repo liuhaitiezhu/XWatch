@@ -20,7 +20,10 @@ set(TouchGFX_Include_Dirs
 # TouchGFX generated application sources
 set(TouchGFX_Src
     ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/common/FrontendApplication.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/containers/MenuItem.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/model/Model.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/screen1_screen/Screen1Presenter.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/screen1_screen/Screen1View.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/screen_screen/screenPresenter.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/screen_screen/screenView.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/fonts/src/ApplicationFontProvider.cpp
@@ -41,10 +44,21 @@ set(TouchGFX_Src
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/fonts/src/UnmappedDataFont.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/fonts/src/VectorFontRendererBuffers.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/gui_generated/src/common/FrontendApplicationBase.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/gui_generated/src/containers/MenuItemBase.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/gui_generated/src/screen1_screen/Screen1ViewBase.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/gui_generated/src/screen_screen/screenViewBase.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/BitmapDatabase.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/SVGDatabase.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_atmospheric_pressure.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_battery_monitor.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_bluetooth_settings.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_heart_rate_spo2.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_password_settings.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_settings.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_small_version.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_sport_steps.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_temperature_humidity.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_timer.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/texts/src/LanguageGb.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/texts/src/Texts.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/texts/src/TypedTextDatabase.cpp

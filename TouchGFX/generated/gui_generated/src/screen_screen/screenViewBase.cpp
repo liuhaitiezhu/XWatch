@@ -5,20 +5,24 @@
 #include <touchgfx/Color.hpp>
 #include <images/BitmapDatabase.hpp>
 
-screenViewBase::screenViewBase()
+screenViewBase::screenViewBase() :
+    flexButtonCallback(this, &screenViewBase::flexButtonCallbackHandler)
 {
     __background.setPosition(0, 0, 240, 240);
     __background.setColor(touchgfx::Color::getColorFromRGB(0, 0, 0));
     add(__background);
 
-    scrollableContainer1.setPosition(0, 0, 240, 240);
-    scrollableContainer1.setScrollbarsColor(touchgfx::Color::getColorFromRGB(0, 0, 0));
-    scrollableContainer1.setScrollbarsAlpha(255);
-    image1.setXY(0, 166);
+    image1.setXY(0, 0);
     image1.setBitmap(touchgfx::Bitmap(BITMAP_SMALL_VERSION_ID));
-    scrollableContainer1.add(image1);
+    add(image1);
 
-    add(scrollableContainer1);
+    flexButton1.setBoxWithBorderPosition(0, 0, 240, 240);
+    flexButton1.setBorderSize(5);
+    flexButton1.setBoxWithBorderColors(touchgfx::Color::getColorFromRGB(0, 102, 153), touchgfx::Color::getColorFromRGB(0, 153, 204), touchgfx::Color::getColorFromRGB(0, 51, 102), touchgfx::Color::getColorFromRGB(51, 102, 153));
+    flexButton1.setAlpha(0);
+    flexButton1.setAction(flexButtonCallback);
+    flexButton1.setPosition(0, 0, 240, 240);
+    add(flexButton1);
 }
 
 screenViewBase::~screenViewBase()
@@ -29,4 +33,15 @@ screenViewBase::~screenViewBase()
 void screenViewBase::setupScreen()
 {
 
+}
+
+void screenViewBase::flexButtonCallbackHandler(const touchgfx::AbstractButtonContainer& src)
+{
+    if (&src == &flexButton1)
+    {
+        //Interaction1
+        //When flexButton1 clicked change screen to Screen1
+        //Go to Screen1 with screen transition towards East
+        application().gotoScreen1ScreenSlideTransitionEast();
+    }
 }

@@ -5,30 +5,117 @@
         "Name": "screen",
         "Components": [
           {
-            "Type": "ScrollableContainer",
-            "Name": "scrollableContainer1",
+            "Type": "Image",
+            "Name": "image1",
             "Width": 240,
             "Height": 240,
-            "HorizontalScrollEnabled": true,
-            "VerticalScrollEnabled": true,
-            "ScrollbarsVisibleOnPressed": true,
-            "ScrollbarsAlpha": 255,
-            "Components": [
+            "RelativeFilename": "small version.png"
+          },
+          {
+            "Type": "FlexButton",
+            "Name": "flexButton1",
+            "Width": 240,
+            "Height": 240,
+            "Alpha": 0,
+            "ButtonTrigger": {
+              "Type": "ClickButtonTrigger"
+            },
+            "ButtonStyles": [
               {
-                "Type": "Image",
-                "Name": "image1",
-                "Y": 166,
+                "Type": "BoxWithBorderButtonStyle",
                 "Width": 240,
                 "Height": 240,
-                "RelativeFilename": "small version.png"
+                "LockToFlexButtonSize": true,
+                "BorderSize": 5,
+                "ColorReleased": {
+                  "Green": 102,
+                  "Blue": 153
+                },
+                "ColorPressed": {
+                  "Green": 153,
+                  "Blue": 204
+                },
+                "ColorBorderReleased": {
+                  "Green": 51,
+                  "Blue": 102
+                },
+                "ColorBorderPressed": {
+                  "Red": 51,
+                  "Green": 102,
+                  "Blue": 153
+                }
               }
             ]
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "Interaction1",
+            "Trigger": {
+              "Type": "TriggerClicked",
+              "TriggerComponent": "flexButton1"
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionSlide",
+              "ScreenTransitionDirection": "East",
+              "ActionComponent": "Screen1"
+            }
+          }
+        ]
+      },
+      {
+        "Name": "Screen1",
+        "Components": [
+          {
+            "Type": "ScrollList",
+            "Name": "scrollList1",
+            "X": 40,
+            "Width": 160,
+            "Height": 240,
+            "Snapping": true,
+            "ItemTemplateName": "MenuItem",
+            "NumberofItems": 9,
+            "ItemMargin": 5,
+            "Easing": "Quad",
+            "EasingOption": "Out",
+            "SwipeAcceleration": 1.0,
+            "DragAcceleration": 1.0,
+            "OverShootPercentage": 75
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "Interaction1",
+            "Trigger": {
+              "Type": "TriggerNone"
+            },
+            "Action": {
+              "Type": "ActionNone"
+            }
+          }
+        ]
+      }
+    ],
+    "CustomContainerDefinitions": [
+      {
+        "Name": "MenuItem",
+        "X": 40,
+        "Y": 63,
+        "Width": 160,
+        "Height": 30,
+        "Components": [
+          {
+            "Type": "Image",
+            "Name": "image1",
+            "Width": 160,
+            "Height": 30,
+            "RelativeFilename": "atmospheric_pressure.png"
           }
         ],
         "Interactions": []
       }
     ],
-    "CustomContainerDefinitions": [],
     "Name": "XWatch",
     "Resolution": {
       "Width": 240,
