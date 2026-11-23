@@ -21,7 +21,7 @@ Screen1ViewBase::Screen1ViewBase() :
     scrollList1.setPadding(0, 0);
     scrollList1.setSnapping(true);
     scrollList1.setOvershootPercentage(75);
-    scrollList1.setDrawableSize(30, 5);
+    scrollList1.setDrawableSize(50, 5);
     scrollList1.setDrawables(scrollList1ListItems, updateItemCallback);
     add(scrollList1);
 }

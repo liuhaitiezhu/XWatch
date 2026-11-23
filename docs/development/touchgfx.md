@@ -34,6 +34,12 @@ Designer 生成的启动页把 `image1` 和 `scrollableContainer1` 并列放在�
 
 手写 `screenView` 构造时将图片加入滚动容器，并把容器视口设为屏幕背景的 240 × 240。图片仍从 `Y=70` 开始，高度为 240，因此内容向下超出视口 70 像素。上滑可露出图片底部，垂直拖动和边界由 TouchGFX 自己处理。若后续在 Designer 中已将图片设为滚动容器的子控件，构造函数会跳过这段接入。[screenView.cpp](../../TouchGFX/gui/src/screen_screen/screenView.cpp)
 
+## 菜单列表项图像切换
+
+`Screen1` 中的 `scrollList1` 包含 9 个逻辑条目（`50` 高、`5` 边距），由 Designer 分配 6 个复用的 `MenuItem` 槽位。框架在 `Screen1ViewBase::setupScreen()` 调用 `scrollList1.initialize()` 及滚动复用槽位时，经 `updateItemCallbackHandler` 分发到虚函数 `scrollList1UpdateItem()`。[生成基类](../../TouchGFX/generated/gui_generated/src/screen1_screen/Screen1ViewBase.cpp) · [ST Scroll List](https://support.touchgfx.com/4.26/docs/development/ui-development/ui-components/containers/scroll-list)
+
+手写 `MenuItem::setBitmap()` 向视图层暴露 `image1` 的位图更新与重绘接口，`Screen1View::scrollList1UpdateItem()` 按 `itemIndex`（`0`~`8`）从 `BitmapDatabase` 查表切换对应的 160 × 50 图标位图。[MenuItem](../../TouchGFX/gui/src/containers/MenuItem.cpp) · [Screen1View](../../TouchGFX/gui/src/screen1_screen/Screen1View.cpp)
+
 ## 后续传感器接入 GUI
 
 需要周期采样或总线等待的传感器可由独立任务处理，再通过原生 FreeRTOS 消息通道发布读数。GUI 在 [Model::tick()](../../TouchGFX/gui/src/model/Model.cpp) 中以零等待读取新数据，经 Model 和 Presenter 更新界面。每个传感器的记录补充采样周期、数据单位、有效状态、通信接口及并发规则。[Backend Communication](https://support.touchgfx.com/4.26/docs/development/ui-development/touchgfx-engine-features/backend-communication#sampling-from-secondary-task)

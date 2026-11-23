@@ -33,7 +33,7 @@ protected:
      */
     touchgfx::Box __background;
     touchgfx::ScrollList scrollList1;
-    touchgfx::DrawableListItems<MenuItem, 8> scrollList1ListItems;
+    touchgfx::DrawableListItems<MenuItem, 6> scrollList1ListItems;
 
 private:
 

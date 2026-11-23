@@ -103,14 +103,14 @@
         "X": 40,
         "Y": 63,
         "Width": 160,
-        "Height": 30,
+        "Height": 50,
         "Components": [
           {
             "Type": "Image",
             "Name": "image1",
             "Width": 160,
-            "Height": 30,
-            "RelativeFilename": "atmospheric_pressure.png"
+            "Height": 50,
+            "RelativeFilename": "atmospheric_pressure_btn.png"
           }
         ],
         "Interactions": []

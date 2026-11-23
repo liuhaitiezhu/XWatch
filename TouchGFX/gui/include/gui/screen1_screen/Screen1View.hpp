@@ -11,6 +11,8 @@ public:
     virtual ~Screen1View() {}
     virtual void setupScreen();
     virtual void tearDownScreen();
+    /** Updates recycled scrollList1 item containers with the bitmap for itemIndex. */
+    virtual void scrollList1UpdateItem(MenuItem& item, int16_t itemIndex);
 protected:
 };
 

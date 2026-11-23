@@ -49,16 +49,25 @@ set(TouchGFX_Src
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/gui_generated/src/screen_screen/screenViewBase.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/BitmapDatabase.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/SVGDatabase.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_atmospheric_pressure.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_battery_monitor.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_bluetooth_settings.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_heart_rate_spo2.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_password_settings.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_settings.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_atmospheric_pressure_btn.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_atmospheric_pressure_page.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_battery_monitor_btn.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_battery_monitor_page.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_bluetooth_settings_btn.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_bluetooth_settings_page.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_heart_rate_spo2_btn.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_heart_rate_spo2_page.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_password_settings_btn.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_password_settings_page.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_settings_btn.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_settings_page.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_small_version.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_sport_steps.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_temperature_humidity.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_timer.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_sport_steps_btn.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_sport_steps_page.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_temperature_humidity_btn.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_temperature_humidity_page.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_timer_btn.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_timer_page.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/texts/src/LanguageGb.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/texts/src/Texts.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/texts/src/TypedTextDatabase.cpp
