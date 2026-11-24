@@ -38,7 +38,7 @@ Designer 生成的启动页把 `image1` 和 `scrollableContainer1` 并列放在�
 
 `Screen1` 中的 `scrollList1` 包含 9 个逻辑条目（`50` 高、`5` 边距），由 Designer 分配 6 个复用的 `MenuItem` 槽位。框架在 `Screen1ViewBase::setupScreen()` 调用 `scrollList1.initialize()` 及滚动复用槽位时，经 `updateItemCallbackHandler` 分发到虚函数 `scrollList1UpdateItem()`。[生成基类](../../TouchGFX/generated/gui_generated/src/screen1_screen/Screen1ViewBase.cpp) · [ST Scroll List](https://support.touchgfx.com/4.26/docs/development/ui-development/ui-components/containers/scroll-list)
 
-手写 `MenuItem::setBitmap()` 向视图层暴露 `image1` 的位图更新与重绘接口，`Screen1View::scrollList1UpdateItem()` 按 `itemIndex`（`0`~`8`）从 `BitmapDatabase` 查表切换对应的 160 × 50 图标位图。[MenuItem](../../TouchGFX/gui/src/containers/MenuItem.cpp) · [Screen1View](../../TouchGFX/gui/src/screen1_screen/Screen1View.cpp)
+手写 `MenuItem::setBitmap()` 向视图层暴露 `image1` 的位图更新与重绘接口，`Screen1View::scrollList1UpdateItem()` 按 `itemIndex`（`0`~`8`）从 `BitmapDatabase` 查表切换对应的 160 × 50 图标位图。同时在 `Screen1View::setupScreen()` 注册 `scrollList1.setItemSelectedCallback()`，点击表项时由 `Screen1View::scrollList1ItemSelectedHandler()` 调用手写 [FrontendApplication](../../TouchGFX/gui/src/common/FrontendApplication.cpp) 中的 9 个 `makeTransition` 跳转函数进入对应子界面，各子界面再通过 Designer 生成的 `flexButton1` 返回 `Screen1`。[MenuItem](../../TouchGFX/gui/src/containers/MenuItem.cpp) · [Screen1View](../../TouchGFX/gui/src/screen1_screen/Screen1View.cpp) · [FrontendApplication](../../TouchGFX/gui/include/gui/common/FrontendApplication.hpp)
 
 ## 后续传感器接入 GUI
 

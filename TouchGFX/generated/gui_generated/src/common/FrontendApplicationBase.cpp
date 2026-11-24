@@ -12,6 +12,24 @@
 #include <gui/screen_screen/screenPresenter.hpp>
 #include <gui/screen1_screen/Screen1View.hpp>
 #include <gui/screen1_screen/Screen1Presenter.hpp>
+#include <gui/atomospheric_pressure_screen/atomospheric_pressureView.hpp>
+#include <gui/atomospheric_pressure_screen/atomospheric_pressurePresenter.hpp>
+#include <gui/battery_monitor_screen/battery_monitorView.hpp>
+#include <gui/battery_monitor_screen/battery_monitorPresenter.hpp>
+#include <gui/buletooth_screen/buletoothView.hpp>
+#include <gui/buletooth_screen/buletoothPresenter.hpp>
+#include <gui/heart_rate_screen/heart_rateView.hpp>
+#include <gui/heart_rate_screen/heart_ratePresenter.hpp>
+#include <gui/password_screen/passwordView.hpp>
+#include <gui/password_screen/passwordPresenter.hpp>
+#include <gui/setting_btn_screen/setting_btnView.hpp>
+#include <gui/setting_btn_screen/setting_btnPresenter.hpp>
+#include <gui/sport_steps_screen/sport_stepsView.hpp>
+#include <gui/sport_steps_screen/sport_stepsPresenter.hpp>
+#include <gui/temperature_screen/temperatureView.hpp>
+#include <gui/temperature_screen/temperaturePresenter.hpp>
+#include <gui/timer_btn_screen/timer_btnView.hpp>
+#include <gui/timer_btn_screen/timer_btnPresenter.hpp>
 
 using namespace touchgfx;
 
@@ -52,4 +70,15 @@ void FrontendApplicationBase::gotoScreen1ScreenSlideTransitionEast()
 void FrontendApplicationBase::gotoScreen1ScreenSlideTransitionEastImpl()
 {
     touchgfx::makeTransition<Screen1View, Screen1Presenter, touchgfx::SlideTransition<EAST>, Model >(&currentScreen, &currentPresenter, frontendHeap, &currentTransition, &model);
+}
+
+void FrontendApplicationBase::gotoScreen1ScreenNoTransition()
+{
+    transitionCallback = touchgfx::Callback<FrontendApplicationBase>(this, &FrontendApplicationBase::gotoScreen1ScreenNoTransitionImpl);
+    pendingScreenTransitionCallback = &transitionCallback;
+}
+
+void FrontendApplicationBase::gotoScreen1ScreenNoTransitionImpl()
+{
+    touchgfx::makeTransition<Screen1View, Screen1Presenter, touchgfx::NoTransition, Model >(&currentScreen, &currentPresenter, frontendHeap, &currentTransition, &model);
 }

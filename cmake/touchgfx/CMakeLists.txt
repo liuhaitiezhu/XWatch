@@ -19,13 +19,31 @@ set(TouchGFX_Include_Dirs
 
 # TouchGFX generated application sources
 set(TouchGFX_Src
+    ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/atomospheric_pressure_screen/atomospheric_pressurePresenter.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/atomospheric_pressure_screen/atomospheric_pressureView.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/battery_monitor_screen/battery_monitorPresenter.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/battery_monitor_screen/battery_monitorView.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/buletooth_screen/buletoothPresenter.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/buletooth_screen/buletoothView.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/common/FrontendApplication.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/containers/MenuItem.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/heart_rate_screen/heart_ratePresenter.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/heart_rate_screen/heart_rateView.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/model/Model.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/password_screen/passwordPresenter.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/password_screen/passwordView.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/screen1_screen/Screen1Presenter.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/screen1_screen/Screen1View.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/screen_screen/screenPresenter.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/screen_screen/screenView.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/setting_btn_screen/setting_btnPresenter.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/setting_btn_screen/setting_btnView.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/sport_steps_screen/sport_stepsPresenter.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/sport_steps_screen/sport_stepsView.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/temperature_screen/temperaturePresenter.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/temperature_screen/temperatureView.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/timer_btn_screen/timer_btnPresenter.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/gui/src/timer_btn_screen/timer_btnView.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/fonts/src/ApplicationFontProvider.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/fonts/src/CachedFont.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/fonts/src/CompressedFontCache.cpp
@@ -43,31 +61,40 @@ set(TouchGFX_Src
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/fonts/src/Table_verdana_40_4bpp.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/fonts/src/UnmappedDataFont.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/fonts/src/VectorFontRendererBuffers.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/gui_generated/src/atomospheric_pressure_screen/atomospheric_pressureViewBase.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/gui_generated/src/battery_monitor_screen/battery_monitorViewBase.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/gui_generated/src/buletooth_screen/buletoothViewBase.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/gui_generated/src/common/FrontendApplicationBase.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/gui_generated/src/containers/MenuItemBase.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/gui_generated/src/heart_rate_screen/heart_rateViewBase.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/gui_generated/src/password_screen/passwordViewBase.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/gui_generated/src/screen1_screen/Screen1ViewBase.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/gui_generated/src/screen_screen/screenViewBase.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/gui_generated/src/setting_btn_screen/setting_btnViewBase.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/gui_generated/src/sport_steps_screen/sport_stepsViewBase.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/gui_generated/src/temperature_screen/temperatureViewBase.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/gui_generated/src/timer_btn_screen/timer_btnViewBase.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/BitmapDatabase.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/SVGDatabase.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_atmospheric_pressure_btn.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_atmospheric_pressure_page.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_battery_monitor_btn.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_battery_monitor_page.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_bluetooth_settings_btn.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_bluetooth_settings_page.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_heart_rate_spo2_btn.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_heart_rate_spo2_page.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_password_settings_btn.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_password_settings_page.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_settings_btn.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_settings_page.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_atmospheric_pressure.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_atmospheric_pressure_btn_v2.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_battery_monitor.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_battery_monitor_btn_v2.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_bluetooth_settings.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_bluetooth_settings_btn_v2.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_heart_rate_spo2.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_heart_rate_spo2_btn_v2.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_password_settings.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_password_settings_btn_v2.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_settings.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_settings_btn_v2.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_small_version.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_sport_steps_btn.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_sport_steps_page.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_temperature_humidity_btn.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_temperature_humidity_page.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_timer_btn.cpp
-    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_timer_page.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_sport_steps.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_sport_steps_btn_v2.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_temperature_humidity.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_temperature_humidity_btn_v2.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_timer.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_timer_btn_v2.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/texts/src/LanguageGb.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/texts/src/Texts.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/texts/src/TypedTextDatabase.cpp

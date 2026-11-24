@@ -133,7 +133,7 @@ public:
      *
      * @param  id (Optional) The unique bitmap identifier.
      */
-    Bitmap(const BitmapId id = BITMAP_INVALID)
+    Bitmap(const BitmapId id = BITMAP_INVALID)//设置默认值
         : bitmapId(id)
     {
     }

@@ -9,7 +9,7 @@ MenuItemBase::MenuItemBase()
     setWidth(160);
     setHeight(50);
     image1.setXY(0, 0);
-    image1.setBitmap(touchgfx::Bitmap(BITMAP_ATMOSPHERIC_PRESSURE_BTN_ID));
+    image1.setBitmap(touchgfx::Bitmap(BITMAP_ATMOSPHERIC_PRESSURE_BTN_V2_ID));
     add(image1);
 }
 

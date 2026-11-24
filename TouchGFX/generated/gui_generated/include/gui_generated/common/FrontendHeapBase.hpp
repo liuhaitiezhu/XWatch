@@ -18,6 +18,24 @@
 #include <gui/screen_screen/screenPresenter.hpp>
 #include <gui/screen1_screen/Screen1View.hpp>
 #include <gui/screen1_screen/Screen1Presenter.hpp>
+#include <gui/atomospheric_pressure_screen/atomospheric_pressureView.hpp>
+#include <gui/atomospheric_pressure_screen/atomospheric_pressurePresenter.hpp>
+#include <gui/battery_monitor_screen/battery_monitorView.hpp>
+#include <gui/battery_monitor_screen/battery_monitorPresenter.hpp>
+#include <gui/buletooth_screen/buletoothView.hpp>
+#include <gui/buletooth_screen/buletoothPresenter.hpp>
+#include <gui/heart_rate_screen/heart_rateView.hpp>
+#include <gui/heart_rate_screen/heart_ratePresenter.hpp>
+#include <gui/password_screen/passwordView.hpp>
+#include <gui/password_screen/passwordPresenter.hpp>
+#include <gui/setting_btn_screen/setting_btnView.hpp>
+#include <gui/setting_btn_screen/setting_btnPresenter.hpp>
+#include <gui/sport_steps_screen/sport_stepsView.hpp>
+#include <gui/sport_steps_screen/sport_stepsPresenter.hpp>
+#include <gui/temperature_screen/temperatureView.hpp>
+#include <gui/temperature_screen/temperaturePresenter.hpp>
+#include <gui/timer_btn_screen/timer_btnView.hpp>
+#include <gui/timer_btn_screen/timer_btnPresenter.hpp>
 
 
 /**
@@ -42,7 +60,16 @@ public:
      */
     typedef touchgfx::meta::TypeList< screenView,
             touchgfx::meta::TypeList< Screen1View,
-            touchgfx::meta::Nil >
+            touchgfx::meta::TypeList< atomospheric_pressureView,
+            touchgfx::meta::TypeList< battery_monitorView,
+            touchgfx::meta::TypeList< buletoothView,
+            touchgfx::meta::TypeList< heart_rateView,
+            touchgfx::meta::TypeList< passwordView,
+            touchgfx::meta::TypeList< setting_btnView,
+            touchgfx::meta::TypeList< sport_stepsView,
+            touchgfx::meta::TypeList< temperatureView,
+            touchgfx::meta::TypeList< timer_btnView,
+            touchgfx::meta::Nil > > > > > > > > > >
             > GeneratedViewTypes;
 
     /**
@@ -56,7 +83,16 @@ public:
      */
     typedef touchgfx::meta::TypeList< screenPresenter,
             touchgfx::meta::TypeList< Screen1Presenter,
-            touchgfx::meta::Nil >
+            touchgfx::meta::TypeList< atomospheric_pressurePresenter,
+            touchgfx::meta::TypeList< battery_monitorPresenter,
+            touchgfx::meta::TypeList< buletoothPresenter,
+            touchgfx::meta::TypeList< heart_ratePresenter,
+            touchgfx::meta::TypeList< passwordPresenter,
+            touchgfx::meta::TypeList< setting_btnPresenter,
+            touchgfx::meta::TypeList< sport_stepsPresenter,
+            touchgfx::meta::TypeList< temperaturePresenter,
+            touchgfx::meta::TypeList< timer_btnPresenter,
+            touchgfx::meta::Nil > > > > > > > > > >
             > GeneratedPresenterTypes;
 
     /**

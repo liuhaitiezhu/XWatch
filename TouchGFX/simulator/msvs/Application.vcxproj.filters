@@ -208,6 +208,114 @@
     <Filter Include="Header Files\generated\gui_generated\containers">
       <UniqueIdentifier>26081CF0-EE25-DEEF-ABA2-E8069888245F</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\gui\buletooth_screen">
+      <UniqueIdentifier>52E8F30D-DBA1-1B62-0C80-E5C98ECCC6AF</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\atomospheric_pressure_screen">
+      <UniqueIdentifier>64F8807D-F95D-F36A-6931-7831F963D7AE</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\buletooth_screen">
+      <UniqueIdentifier>19ABBAE2-1C81-58A2-AD66-F2988F9F2979</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\timer_btn_screen">
+      <UniqueIdentifier>D099F381-0ED8-303A-D0EF-23164E88C9B3</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\gui\password_screen">
+      <UniqueIdentifier>A54355A5-45AA-A5A9-E7A4-1C033D31EB58</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\password_screen">
+      <UniqueIdentifier>32301365-139B-B694-14D4-1519E25F2FD2</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\gui\timer_btn_screen">
+      <UniqueIdentifier>401A4784-E5CE-8579-7287-150273A3E7F3</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\setting_btn_screen">
+      <UniqueIdentifier>3B7B423D-09C6-A4F6-6C76-EB200236B08B</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\gui\atomospheric_pressure_screen">
+      <UniqueIdentifier>536B7762-4BA6-1BCE-A0A2-751A8C8F8454</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\gui\setting_btn_screen">
+      <UniqueIdentifier>F1413B9A-1D15-B503-AAEC-5B7F5C4EF78E</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\gui\battery_monitor_screen">
+      <UniqueIdentifier>27A33DF3-A6ED-1281-BEC6-EACD5B9FCF3C</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\gui\temperature_screen">
+      <UniqueIdentifier>F219D19A-8329-8E38-D888-DEB64A6D6EEA</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\battery_monitor_screen">
+      <UniqueIdentifier>0E42FC68-5378-0267-B048-E3ABD731C87A</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\temperature_screen">
+      <UniqueIdentifier>3001E07D-5AC7-5A57-5811-9AEAD7E57F76</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\sport_steps_screen">
+      <UniqueIdentifier>38FEA6BA-4699-6D9F-2843-BFC26D9B3216</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\gui\heart_rate_screen">
+      <UniqueIdentifier>6322B028-BB40-497E-3C22-165DC8E87E80</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\gui\sport_steps_screen">
+      <UniqueIdentifier>962A1A52-EDBD-0CDE-31A3-D8AA2268BD61</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\gui\heart_rate_screen">
+      <UniqueIdentifier>B9AE24E8-71EC-888C-CD0C-9233F157AF16</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\sport_steps_screen">
+      <UniqueIdentifier>A2328081-7A31-8D6F-CAD9-368CE27BAE1A</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\atomospheric_pressure_screen">
+      <UniqueIdentifier>872C19C1-D2D7-FDF1-01C2-D78636C55FEC</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\sport_steps_screen">
+      <UniqueIdentifier>56D6C958-21B1-E990-C2F4-CFB0E9D28BA3</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\atomospheric_pressure_screen">
+      <UniqueIdentifier>A5684EA3-7FAC-8F3E-1C79-0CAA368FC4FE</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\setting_btn_screen">
+      <UniqueIdentifier>90285930-D8FD-E18D-B20D-FE5FB8A42C3C</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\setting_btn_screen">
+      <UniqueIdentifier>E2B99B16-2DE1-28FA-269C-C3CD0B9BAB50</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\battery_monitor_screen">
+      <UniqueIdentifier>71163A03-CCFF-DA3D-CD1C-A52F16786DEC</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\temperature_screen">
+      <UniqueIdentifier>FBDD5858-85B1-ACBC-529B-BC86CAFC4BD5</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\battery_monitor_screen">
+      <UniqueIdentifier>CA6D3283-CAD7-74D3-D421-1B2C3830CAD9</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\temperature_screen">
+      <UniqueIdentifier>55B747BB-459C-EE39-6BDF-ACD5CA3D548D</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\buletooth_screen">
+      <UniqueIdentifier>15BFB9B8-3110-BFCF-C09F-0E7261254579</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\password_screen">
+      <UniqueIdentifier>DD066C8E-3996-AB35-4725-24578C04D747</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\password_screen">
+      <UniqueIdentifier>120A0529-31E8-A209-E45E-51B9C0254BFF</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\buletooth_screen">
+      <UniqueIdentifier>514FAF44-38DD-DD61-2942-0A0F11D8BEBE</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\heart_rate_screen">
+      <UniqueIdentifier>CBEDB6B8-0AD1-94E9-1EF5-5830E9FA4309</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\generated\gui_generated\timer_btn_screen">
+      <UniqueIdentifier>4981F99F-D97E-EE6D-B2A2-929B3F936B0A</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\heart_rate_screen">
+      <UniqueIdentifier>B8E250F6-4021-CCA8-F177-F0966726AEE4</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\generated\gui_generated\timer_btn_screen">
+      <UniqueIdentifier>25D14085-0EB1-9317-038E-51395896ED0F</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="$(TouchGFXReleasePath)\framework\source\platform\driver\touch\SDL2TouchController.cpp">
@@ -263,6 +371,87 @@
     </ClCompile>
     <ClCompile Include="..\..\generated\gui_generated\src\containers\MenuItemBase.cpp">
       <Filter>Source Files\generated\gui_generated\containers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\atomospheric_pressure_screen\atomospheric_pressurePresenter.cpp">
+      <Filter>Source Files\gui\atomospheric_pressure_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\atomospheric_pressure_screen\atomospheric_pressureView.cpp">
+      <Filter>Source Files\gui\atomospheric_pressure_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\atomospheric_pressure_screen\atomospheric_pressureViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\atomospheric_pressure_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\battery_monitor_screen\battery_monitorPresenter.cpp">
+      <Filter>Source Files\gui\battery_monitor_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\battery_monitor_screen\battery_monitorView.cpp">
+      <Filter>Source Files\gui\battery_monitor_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\battery_monitor_screen\battery_monitorViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\battery_monitor_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\buletooth_screen\buletoothPresenter.cpp">
+      <Filter>Source Files\gui\buletooth_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\buletooth_screen\buletoothView.cpp">
+      <Filter>Source Files\gui\buletooth_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\buletooth_screen\buletoothViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\buletooth_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\heart_rate_screen\heart_ratePresenter.cpp">
+      <Filter>Source Files\gui\heart_rate_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\heart_rate_screen\heart_rateView.cpp">
+      <Filter>Source Files\gui\heart_rate_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\heart_rate_screen\heart_rateViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\heart_rate_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\password_screen\passwordPresenter.cpp">
+      <Filter>Source Files\gui\password_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\password_screen\passwordView.cpp">
+      <Filter>Source Files\gui\password_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\password_screen\passwordViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\password_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\setting_btn_screen\setting_btnPresenter.cpp">
+      <Filter>Source Files\gui\setting_btn_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\setting_btn_screen\setting_btnView.cpp">
+      <Filter>Source Files\gui\setting_btn_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\setting_btn_screen\setting_btnViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\setting_btn_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\sport_steps_screen\sport_stepsPresenter.cpp">
+      <Filter>Source Files\gui\sport_steps_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\sport_steps_screen\sport_stepsView.cpp">
+      <Filter>Source Files\gui\sport_steps_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\sport_steps_screen\sport_stepsViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\sport_steps_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\temperature_screen\temperaturePresenter.cpp">
+      <Filter>Source Files\gui\temperature_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\temperature_screen\temperatureView.cpp">
+      <Filter>Source Files\gui\temperature_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\temperature_screen\temperatureViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\temperature_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\timer_btn_screen\timer_btnPresenter.cpp">
+      <Filter>Source Files\gui\timer_btn_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\gui\src\timer_btn_screen\timer_btnView.cpp">
+      <Filter>Source Files\gui\timer_btn_screen</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\generated\gui_generated\src\timer_btn_screen\timer_btnViewBase.cpp">
+      <Filter>Source Files\generated\gui_generated\timer_btn_screen</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -729,6 +918,87 @@
     </ClInclude>
     <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\containers\MenuItemBase.hpp">
       <Filter>Header Files\generated\gui_generated\containers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\atomospheric_pressure_screen\atomospheric_pressurePresenter.hpp">
+      <Filter>Header Files\gui\atomospheric_pressure_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\atomospheric_pressure_screen\atomospheric_pressureView.hpp">
+      <Filter>Header Files\gui\atomospheric_pressure_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\atomospheric_pressure_screen\atomospheric_pressureViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\atomospheric_pressure_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\battery_monitor_screen\battery_monitorPresenter.hpp">
+      <Filter>Header Files\gui\battery_monitor_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\battery_monitor_screen\battery_monitorView.hpp">
+      <Filter>Header Files\gui\battery_monitor_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\battery_monitor_screen\battery_monitorViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\battery_monitor_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\buletooth_screen\buletoothPresenter.hpp">
+      <Filter>Header Files\gui\buletooth_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\buletooth_screen\buletoothView.hpp">
+      <Filter>Header Files\gui\buletooth_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\buletooth_screen\buletoothViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\buletooth_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\heart_rate_screen\heart_ratePresenter.hpp">
+      <Filter>Header Files\gui\heart_rate_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\heart_rate_screen\heart_rateView.hpp">
+      <Filter>Header Files\gui\heart_rate_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\heart_rate_screen\heart_rateViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\heart_rate_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\password_screen\passwordPresenter.hpp">
+      <Filter>Header Files\gui\password_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\password_screen\passwordView.hpp">
+      <Filter>Header Files\gui\password_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\password_screen\passwordViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\password_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\setting_btn_screen\setting_btnPresenter.hpp">
+      <Filter>Header Files\gui\setting_btn_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\setting_btn_screen\setting_btnView.hpp">
+      <Filter>Header Files\gui\setting_btn_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\setting_btn_screen\setting_btnViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\setting_btn_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\sport_steps_screen\sport_stepsPresenter.hpp">
+      <Filter>Header Files\gui\sport_steps_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\sport_steps_screen\sport_stepsView.hpp">
+      <Filter>Header Files\gui\sport_steps_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\sport_steps_screen\sport_stepsViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\sport_steps_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\temperature_screen\temperaturePresenter.hpp">
+      <Filter>Header Files\gui\temperature_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\temperature_screen\temperatureView.hpp">
+      <Filter>Header Files\gui\temperature_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\temperature_screen\temperatureViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\temperature_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\timer_btn_screen\timer_btnPresenter.hpp">
+      <Filter>Header Files\gui\timer_btn_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\gui\include\gui\timer_btn_screen\timer_btnView.hpp">
+      <Filter>Header Files\gui\timer_btn_screen</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\timer_btn_screen\timer_btnViewBase.hpp">
+      <Filter>Header Files\generated\gui_generated\timer_btn_screen</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

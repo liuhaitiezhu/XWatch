@@ -29,6 +29,33 @@
     <ClCompile Include="..\..\generated\gui_generated\src\screen1_screen\Screen1ViewBase.cpp"/>
     <ClCompile Include="..\..\gui\src\containers\MenuItem.cpp"/>
     <ClCompile Include="..\..\generated\gui_generated\src\containers\MenuItemBase.cpp"/>
+    <ClCompile Include="..\..\gui\src\atomospheric_pressure_screen\atomospheric_pressurePresenter.cpp"/>
+    <ClCompile Include="..\..\gui\src\atomospheric_pressure_screen\atomospheric_pressureView.cpp"/>
+    <ClCompile Include="..\..\generated\gui_generated\src\atomospheric_pressure_screen\atomospheric_pressureViewBase.cpp"/>
+    <ClCompile Include="..\..\gui\src\battery_monitor_screen\battery_monitorPresenter.cpp"/>
+    <ClCompile Include="..\..\gui\src\battery_monitor_screen\battery_monitorView.cpp"/>
+    <ClCompile Include="..\..\generated\gui_generated\src\battery_monitor_screen\battery_monitorViewBase.cpp"/>
+    <ClCompile Include="..\..\gui\src\buletooth_screen\buletoothPresenter.cpp"/>
+    <ClCompile Include="..\..\gui\src\buletooth_screen\buletoothView.cpp"/>
+    <ClCompile Include="..\..\generated\gui_generated\src\buletooth_screen\buletoothViewBase.cpp"/>
+    <ClCompile Include="..\..\gui\src\heart_rate_screen\heart_ratePresenter.cpp"/>
+    <ClCompile Include="..\..\gui\src\heart_rate_screen\heart_rateView.cpp"/>
+    <ClCompile Include="..\..\generated\gui_generated\src\heart_rate_screen\heart_rateViewBase.cpp"/>
+    <ClCompile Include="..\..\gui\src\password_screen\passwordPresenter.cpp"/>
+    <ClCompile Include="..\..\gui\src\password_screen\passwordView.cpp"/>
+    <ClCompile Include="..\..\generated\gui_generated\src\password_screen\passwordViewBase.cpp"/>
+    <ClCompile Include="..\..\gui\src\setting_btn_screen\setting_btnPresenter.cpp"/>
+    <ClCompile Include="..\..\gui\src\setting_btn_screen\setting_btnView.cpp"/>
+    <ClCompile Include="..\..\generated\gui_generated\src\setting_btn_screen\setting_btnViewBase.cpp"/>
+    <ClCompile Include="..\..\gui\src\sport_steps_screen\sport_stepsPresenter.cpp"/>
+    <ClCompile Include="..\..\gui\src\sport_steps_screen\sport_stepsView.cpp"/>
+    <ClCompile Include="..\..\generated\gui_generated\src\sport_steps_screen\sport_stepsViewBase.cpp"/>
+    <ClCompile Include="..\..\gui\src\temperature_screen\temperaturePresenter.cpp"/>
+    <ClCompile Include="..\..\gui\src\temperature_screen\temperatureView.cpp"/>
+    <ClCompile Include="..\..\generated\gui_generated\src\temperature_screen\temperatureViewBase.cpp"/>
+    <ClCompile Include="..\..\gui\src\timer_btn_screen\timer_btnPresenter.cpp"/>
+    <ClCompile Include="..\..\gui\src\timer_btn_screen\timer_btnView.cpp"/>
+    <ClCompile Include="..\..\generated\gui_generated\src\timer_btn_screen\timer_btnViewBase.cpp"/>
   </ItemGroup>
   <ItemGroup>
     <None Include="$(ApplicationRoot)\assets\texts\texts.xml"/>
@@ -187,6 +214,33 @@
     <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\screen1_screen\Screen1ViewBase.hpp"/>
     <ClInclude Include="..\..\gui\include\gui\containers\MenuItem.hpp"/>
     <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\containers\MenuItemBase.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\atomospheric_pressure_screen\atomospheric_pressurePresenter.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\atomospheric_pressure_screen\atomospheric_pressureView.hpp"/>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\atomospheric_pressure_screen\atomospheric_pressureViewBase.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\battery_monitor_screen\battery_monitorPresenter.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\battery_monitor_screen\battery_monitorView.hpp"/>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\battery_monitor_screen\battery_monitorViewBase.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\buletooth_screen\buletoothPresenter.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\buletooth_screen\buletoothView.hpp"/>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\buletooth_screen\buletoothViewBase.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\heart_rate_screen\heart_ratePresenter.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\heart_rate_screen\heart_rateView.hpp"/>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\heart_rate_screen\heart_rateViewBase.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\password_screen\passwordPresenter.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\password_screen\passwordView.hpp"/>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\password_screen\passwordViewBase.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\setting_btn_screen\setting_btnPresenter.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\setting_btn_screen\setting_btnView.hpp"/>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\setting_btn_screen\setting_btnViewBase.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\sport_steps_screen\sport_stepsPresenter.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\sport_steps_screen\sport_stepsView.hpp"/>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\sport_steps_screen\sport_stepsViewBase.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\temperature_screen\temperaturePresenter.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\temperature_screen\temperatureView.hpp"/>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\temperature_screen\temperatureViewBase.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\timer_btn_screen\timer_btnPresenter.hpp"/>
+    <ClInclude Include="..\..\gui\include\gui\timer_btn_screen\timer_btnView.hpp"/>
+    <ClInclude Include="..\..\generated\gui_generated\include\gui_generated\timer_btn_screen\timer_btnViewBase.hpp"/>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="$(ApplicationRoot)\generated\simulator\touchgfx.rc"/>

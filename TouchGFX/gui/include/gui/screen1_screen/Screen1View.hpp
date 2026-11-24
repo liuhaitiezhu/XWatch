@@ -14,6 +14,9 @@ public:
     /** Updates recycled scrollList1 item containers with the bitmap for itemIndex. */
     virtual void scrollList1UpdateItem(MenuItem& item, int16_t itemIndex);
 protected:
+    touchgfx::Callback<Screen1View, int16_t> scrollList1ItemSelectedCallback;
+    /** Navigates to the sub-screen corresponding to the clicked scrollList1 item. */
+    void scrollList1ItemSelectedHandler(int16_t itemSelected);
 };
 
 #endif // SCREEN1VIEW_HPP
