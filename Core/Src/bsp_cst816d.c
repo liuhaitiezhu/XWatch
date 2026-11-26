@@ -15,6 +15,7 @@
 #define CST816D_TIMEOUT_MS         5U
 #define CST816D_SERVICE_MS         5U
 #define CST816D_POLL_MS            20U
+#define CST816D_RELEASE_TIMEOUT_MS 60U
 #define CST816D_CONFIG_RETRY_MS    1000U
 #define CST816D_COORD_LIMIT        240U
 #define CST816D_COORD_MASK         0xFFFU
@@ -81,17 +82,18 @@ static void configure_touch(void)
     g_cst816d_status.configured = awake && irq;
 }
 
-static uint32_t read_touch(void)
+static bool read_touch(uint32_t *sample)
 {
     uint8_t data[5];
-    if (read_register(CST816D_REG_TOUCH, data, sizeof(data)) != HAL_OK) { return 0U; }
+    if (read_register(CST816D_REG_TOUCH, data, sizeof(data)) != HAL_OK) { return false; }
 
+    *sample = 0U;
     const uint8_t fingers = data[0] & 0x0FU;
     const uint8_t event = data[1] >> 6;
     if (fingers == 0U || event == 1U)
     {
         ignore_until_release = false;
-        return 0U;
+        return true;
     }
 
     const uint32_t x = ((uint32_t)(data[1] & 0x0FU) << 8) | data[2];
@@ -100,7 +102,11 @@ static uint32_t read_touch(void)
     {
         ignore_until_release = true;
     }
-    return ignore_until_release ? 0U : (CST816D_SAMPLE_PRESSED | (y << 12) | x);
+    if (!ignore_until_release)
+    {
+        *sample = CST816D_SAMPLE_PRESSED | (y << 12) | x;
+    }
+    return true;
 }
 
 void CST816D_Task(void *argument)
@@ -114,7 +120,9 @@ void CST816D_Task(void *argument)
     configure_touch();
     uint32_t last_config = HAL_GetTick();
     uint32_t last_read = last_config - CST816D_POLL_MS;
+    uint32_t last_valid_read = last_config;
     uint32_t last_irq = g_cst816d_status.irq_events;
+    uint32_t sample = 0U;
     for (;;)
     {
         const uint32_t now = HAL_GetTick();
@@ -123,10 +131,21 @@ void CST816D_Task(void *argument)
         {
             last_irq = irq;
             last_read = now;
-            atomic_store_explicit(&touch_sample, read_touch(), memory_order_relaxed);
+            if (read_touch(&sample))
+            {
+                last_valid_read = now;
+                atomic_store_explicit(&touch_sample, sample, memory_order_relaxed);
+            }
+            else if (sample != 0U && now - last_valid_read >= CST816D_RELEASE_TIMEOUT_MS)
+            {
+                /* A bus fault must not leave a finger down indefinitely. */
+                sample = 0U;
+                ignore_until_release = true;
+                atomic_store_explicit(&touch_sample, sample, memory_order_relaxed);
+            }
         }
         if (!g_cst816d_status.configured && now - last_config >= CST816D_CONFIG_RETRY_MS &&
-            atomic_load_explicit(&touch_sample, memory_order_relaxed) == 0U)
+            sample == 0U)
         {
             last_config = now;
             configure_touch();

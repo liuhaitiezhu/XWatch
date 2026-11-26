@@ -19,37 +19,24 @@ public:
         FrontendApplicationBase::handleTickEvent();
     }
 
-    /** Schedules a NoTransition switch to atomospheric_pressure. */
+    // Menu destinations use the same deferred transition without animation.
     void gotoatomospheric_pressureScreenNoTransition();
-    /** Schedules a NoTransition switch to battery_monitor. */
     void gotobattery_monitorScreenNoTransition();
-    /** Schedules a NoTransition switch to buletooth. */
     void gotobuletoothScreenNoTransition();
-    /** Schedules a NoTransition switch to heart_rate. */
     void gotoheart_rateScreenNoTransition();
-    /** Schedules a NoTransition switch to password. */
     void gotopasswordScreenNoTransition();
-    /** Schedules a NoTransition switch to setting_btn. */
     void gotosetting_btnScreenNoTransition();
-    /** Schedules a NoTransition switch to sport_steps. */
     void gotosport_stepsScreenNoTransition();
-    /** Schedules a NoTransition switch to temperature. */
     void gototemperatureScreenNoTransition();
-    /** Schedules a NoTransition switch to timer_btn. */
     void gototimer_btnScreenNoTransition();
 private:
-    touchgfx::Callback<FrontendApplication> menuTransitionCallback;
+    template <class ViewType, class PresenterType>
+    void scheduleMenuTransition();
 
-    void scheduleMenuTransition(void (FrontendApplication::*impl)());
-    void gotoatomospheric_pressureScreenNoTransitionImpl();
-    void gotobattery_monitorScreenNoTransitionImpl();
-    void gotobuletoothScreenNoTransitionImpl();
-    void gotoheart_rateScreenNoTransitionImpl();
-    void gotopasswordScreenNoTransitionImpl();
-    void gotosetting_btnScreenNoTransitionImpl();
-    void gotosport_stepsScreenNoTransitionImpl();
-    void gototemperatureScreenNoTransitionImpl();
-    void gototimer_btnScreenNoTransitionImpl();
+    template <class ViewType, class PresenterType>
+    void transitionToMenuPage();
+
+    touchgfx::Callback<FrontendApplication> menuTransitionCallback;
 };
 
 #endif // FRONTENDAPPLICATION_HPP

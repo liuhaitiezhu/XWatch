@@ -29,6 +29,11 @@
 
 using namespace touchgfx;
 
+namespace
+{
+alignas(4) uint16_t animationBuffer[GC9A01_WIDTH * GC9A01_HEIGHT];
+}
+
 void TouchGFXHAL::initialize()
 {
     // Calling parent implementation of initialize().
@@ -38,6 +43,7 @@ void TouchGFXHAL::initialize()
     // Please note, HAL::initialize() must be called to initialize the framework.
 
     TouchGFXGeneratedHAL::initialize();
+    setAnimationStorage(animationBuffer);
 }
 
 /**

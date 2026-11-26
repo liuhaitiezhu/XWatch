@@ -11,7 +11,9 @@ public:
     virtual ~setting_btnView() {}
     virtual void setupScreen();
     virtual void tearDownScreen();
-protected:
+private:
+    void backlightLevelChanged(const touchgfx::Slider& slider, int level);
+    touchgfx::Callback<setting_btnView, const touchgfx::Slider&, int> backlightLevelCallback;
 };
 
 #endif // SETTING_BTNVIEW_HPP

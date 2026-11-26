@@ -429,8 +429,8 @@
           {
             "Type": "FlexButton",
             "Name": "flexButton1",
-            "X": 19,
-            "Y": 25,
+            "X": 26,
+            "Y": 19,
             "Width": 64,
             "Height": 42,
             "Alpha": 0,
@@ -463,6 +463,23 @@
                 }
               }
             ]
+          },
+          {
+            "Type": "Slider",
+            "Name": "slider1",
+            "X": 41,
+            "Y": 131,
+            "Width": 145,
+            "Height": 28,
+            "IsHorizontalSlider": true,
+            "BackgroundUnselected": "brightness_slider_track.png",
+            "BackgroundSelected": "brightness_slider_fill.png",
+            "Indicator": "brightness_slider_thumb.png",
+            "BackgroundX": 11,
+            "BackgroundY": 6,
+            "IndicatorMax": 118,
+            "IndicatorMin": 3,
+            "ValueMax": 100
           }
         ],
         "Interactions": [

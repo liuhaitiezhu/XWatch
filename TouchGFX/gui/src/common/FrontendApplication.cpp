@@ -28,98 +28,62 @@ FrontendApplication::FrontendApplication(Model& m, FrontendHeap& heap)
 
 }
 
-void FrontendApplication::scheduleMenuTransition(void (FrontendApplication::*impl)())
+template <class ViewType, class PresenterType>
+void FrontendApplication::transitionToMenuPage()
 {
-    menuTransitionCallback = touchgfx::Callback<FrontendApplication>(this, impl);
+    touchgfx::makeTransition<ViewType, PresenterType, touchgfx::NoTransition, Model>(
+        &currentScreen, &currentPresenter, frontendHeap, &currentTransition, &model);
+}
+
+template <class ViewType, class PresenterType>
+void FrontendApplication::scheduleMenuTransition()
+{
+    menuTransitionCallback = touchgfx::Callback<FrontendApplication>(
+        this, &FrontendApplication::transitionToMenuPage<ViewType, PresenterType>);
     pendingScreenTransitionCallback = &menuTransitionCallback;
 }
 
 void FrontendApplication::gotoatomospheric_pressureScreenNoTransition()
 {
-    scheduleMenuTransition(&FrontendApplication::gotoatomospheric_pressureScreenNoTransitionImpl);
-}
-
-void FrontendApplication::gotoatomospheric_pressureScreenNoTransitionImpl()
-{
-    touchgfx::makeTransition<atomospheric_pressureView, atomospheric_pressurePresenter, touchgfx::NoTransition, Model>(&currentScreen, &currentPresenter, frontendHeap, &currentTransition, &model);
+    scheduleMenuTransition<atomospheric_pressureView, atomospheric_pressurePresenter>();
 }
 
 void FrontendApplication::gotobattery_monitorScreenNoTransition()
 {
-    scheduleMenuTransition(&FrontendApplication::gotobattery_monitorScreenNoTransitionImpl);
-}
-
-void FrontendApplication::gotobattery_monitorScreenNoTransitionImpl()
-{
-    touchgfx::makeTransition<battery_monitorView, battery_monitorPresenter, touchgfx::NoTransition, Model>(&currentScreen, &currentPresenter, frontendHeap, &currentTransition, &model);
+    scheduleMenuTransition<battery_monitorView, battery_monitorPresenter>();
 }
 
 void FrontendApplication::gotobuletoothScreenNoTransition()
 {
-    scheduleMenuTransition(&FrontendApplication::gotobuletoothScreenNoTransitionImpl);
-}
-
-void FrontendApplication::gotobuletoothScreenNoTransitionImpl()
-{
-    touchgfx::makeTransition<buletoothView, buletoothPresenter, touchgfx::NoTransition, Model>(&currentScreen, &currentPresenter, frontendHeap, &currentTransition, &model);
+    scheduleMenuTransition<buletoothView, buletoothPresenter>();
 }
 
 void FrontendApplication::gotoheart_rateScreenNoTransition()
 {
-    scheduleMenuTransition(&FrontendApplication::gotoheart_rateScreenNoTransitionImpl);
-}
-
-void FrontendApplication::gotoheart_rateScreenNoTransitionImpl()
-{
-    touchgfx::makeTransition<heart_rateView, heart_ratePresenter, touchgfx::NoTransition, Model>(&currentScreen, &currentPresenter, frontendHeap, &currentTransition, &model);
+    scheduleMenuTransition<heart_rateView, heart_ratePresenter>();
 }
 
 void FrontendApplication::gotopasswordScreenNoTransition()
 {
-    scheduleMenuTransition(&FrontendApplication::gotopasswordScreenNoTransitionImpl);
-}
-
-void FrontendApplication::gotopasswordScreenNoTransitionImpl()
-{
-    touchgfx::makeTransition<passwordView, passwordPresenter, touchgfx::NoTransition, Model>(&currentScreen, &currentPresenter, frontendHeap, &currentTransition, &model);
+    scheduleMenuTransition<passwordView, passwordPresenter>();
 }
 
 void FrontendApplication::gotosetting_btnScreenNoTransition()
 {
-    scheduleMenuTransition(&FrontendApplication::gotosetting_btnScreenNoTransitionImpl);
-}
-
-void FrontendApplication::gotosetting_btnScreenNoTransitionImpl()
-{
-    touchgfx::makeTransition<setting_btnView, setting_btnPresenter, touchgfx::NoTransition, Model>(&currentScreen, &currentPresenter, frontendHeap, &currentTransition, &model);
+    scheduleMenuTransition<setting_btnView, setting_btnPresenter>();
 }
 
 void FrontendApplication::gotosport_stepsScreenNoTransition()
 {
-    scheduleMenuTransition(&FrontendApplication::gotosport_stepsScreenNoTransitionImpl);
-}
-
-void FrontendApplication::gotosport_stepsScreenNoTransitionImpl()
-{
-    touchgfx::makeTransition<sport_stepsView, sport_stepsPresenter, touchgfx::NoTransition, Model>(&currentScreen, &currentPresenter, frontendHeap, &currentTransition, &model);
+    scheduleMenuTransition<sport_stepsView, sport_stepsPresenter>();
 }
 
 void FrontendApplication::gototemperatureScreenNoTransition()
 {
-    scheduleMenuTransition(&FrontendApplication::gototemperatureScreenNoTransitionImpl);
-}
-
-void FrontendApplication::gototemperatureScreenNoTransitionImpl()
-{
-    touchgfx::makeTransition<temperatureView, temperaturePresenter, touchgfx::NoTransition, Model>(&currentScreen, &currentPresenter, frontendHeap, &currentTransition, &model);
+    scheduleMenuTransition<temperatureView, temperaturePresenter>();
 }
 
 void FrontendApplication::gototimer_btnScreenNoTransition()
 {
-    scheduleMenuTransition(&FrontendApplication::gototimer_btnScreenNoTransitionImpl);
-}
-
-void FrontendApplication::gototimer_btnScreenNoTransitionImpl()
-{
-    touchgfx::makeTransition<timer_btnView, timer_btnPresenter, touchgfx::NoTransition, Model>(&currentScreen, &currentPresenter, frontendHeap, &currentTransition, &model);
+    scheduleMenuTransition<timer_btnView, timer_btnPresenter>();
 }

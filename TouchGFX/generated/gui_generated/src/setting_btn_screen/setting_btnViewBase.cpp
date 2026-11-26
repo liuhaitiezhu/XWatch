@@ -21,8 +21,15 @@ setting_btnViewBase::setting_btnViewBase() :
     flexButton1.setBoxWithBorderColors(touchgfx::Color::getColorFromRGB(0, 102, 153), touchgfx::Color::getColorFromRGB(0, 153, 204), touchgfx::Color::getColorFromRGB(0, 51, 102), touchgfx::Color::getColorFromRGB(51, 102, 153));
     flexButton1.setAlpha(0);
     flexButton1.setAction(flexButtonCallback);
-    flexButton1.setPosition(19, 25, 64, 42);
+    flexButton1.setPosition(26, 19, 64, 42);
     add(flexButton1);
+
+    slider1.setXY(41, 131);
+    slider1.setBitmaps(touchgfx::Bitmap(BITMAP_BRIGHTNESS_SLIDER_TRACK_ID), touchgfx::Bitmap(BITMAP_BRIGHTNESS_SLIDER_FILL_ID), touchgfx::Bitmap(BITMAP_BRIGHTNESS_SLIDER_THUMB_ID));
+    slider1.setupHorizontalSlider(11, 6, 0, 3, 118);
+    slider1.setValueRange(0, 100);
+    slider1.setValue(0);
+    add(slider1);
 }
 
 setting_btnViewBase::~setting_btnViewBase()

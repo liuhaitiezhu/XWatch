@@ -91,6 +91,10 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
     # Add user defined libraries
 )
 
+set(touchgfx_buffer_sections "${CMAKE_CURRENT_SOURCE_DIR}/cmake/touchgfx-buffers.ld")
+target_link_options(${CMAKE_PROJECT_NAME} PRIVATE "LINKER:-T,${touchgfx_buffer_sections}")
+set_property(TARGET ${CMAKE_PROJECT_NAME} APPEND PROPERTY LINK_DEPENDS "${touchgfx_buffer_sections}")
+
 add_custom_command(TARGET ${CMAKE_PROJECT_NAME} POST_BUILD
     COMMAND ${CMAKE_OBJCOPY} -O ihex $<TARGET_FILE:${CMAKE_PROJECT_NAME}>
             ${CMAKE_CURRENT_BINARY_DIR}/${CMAKE_PROJECT_NAME}.hex

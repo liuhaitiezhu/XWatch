@@ -45,6 +45,8 @@ HAL_StatusTypeDef GC9A01_WriteRectRGB565(uint16_t x, uint16_t y,
 
 /* Operational brightness control only: keeps the generated TIM8 PSC/ARR. */
 void GC9A01_SetBacklight(bool enabled);
+/* Set the duty when enabled. Keep the output off while the backlight is disabled. */
+void GC9A01_SetBacklightPercent(uint8_t percent);
 
 #ifdef __cplusplus
 }

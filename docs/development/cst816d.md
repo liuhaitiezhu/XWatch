@@ -15,7 +15,7 @@ I2C1 使用 CubeMX 的 Fast 模式，CST816D 采用 7 位地址 `0x15`，STM32 H
 ## 软件接入
 
 - EXTI7 回调只更新事件计数。触摸任务以优先级 1 和 384 字静态栈运行，每 5 ms 检查是否有新边沿，并保留 20 ms 补扫，覆盖丢失边沿和松手。当前触摸任务独占 I2C1。新增同总线器件时需明确 I2C1 的访问仲裁。[驱动](../../Core/Src/bsp_cst816d.c) · [任务创建](../../Core/Src/app_freertos.c)
-- 连读 `0x02–0x06` 得到指头数、按下/移动/松手状态和 12 位坐标。只上报 0–239 范围内的单点；读失败时发布松手状态，后续采样继续尝试。引脚和复位来自模组与芯片手册，触点寄存器和事件位对照 Zephyr 的 CST8xx 驱动。[Zephyr CST8xx](https://github.com/zephyrproject-rtos/zephyr/blob/main/drivers/input/input_cst8xx.c)
+- 连读 `0x02–0x06` 得到指头数、按下/移动/松手状态和 12 位坐标。只上报 0–239 范围内的单点。I2C 读失败时保留上次有效状态。已有按压且距上次有效采样达到 60 ms 时释放触点，再等到读到实际松手才允许新的触点。有效的松手立即上报。引脚和复位来自模组与芯片手册，触点寄存器和事件位对照 Zephyr 的 CST8xx 驱动。[驱动](../../Core/Src/bsp_cst816d.c) · [Zephyr CST8xx](https://github.com/zephyrproject-rtos/zephyr/blob/main/drivers/input/input_cst8xx.c)
 - 识别到 `0xA7 = 0xB6` 后尝试开启 `0xFA` 的触摸与变化中断位，并设 `0xFE` 的禁止自动待机位，以支持 I2C 补扫。读回确认后才置 `configured`。控制寄存器未确认时继续尝试读取触点，空闲时每秒重试配置。触摸控制器的空闲功耗需要在实板确认。[Zephyr CST8xx](https://github.com/zephyrproject-rtos/zephyr/blob/main/drivers/input/input_cst8xx.c)
 - TouchGFX 的 `sampleTouch(x,y)` 只读取同一份原子快照。当前按原始 X/Y 上报，四角对应方向和跨两次 GUI 采样间隔的快速点击需要实板验证。[TouchGFX 4.26 Touch Coordinates](https://support.touchgfx.com/4.26/docs/development/touchgfx-hal-development/touchgfx-architecture#touch-coordinates) · [触摸适配](../../TouchGFX/target/STM32TouchController.cpp)
 

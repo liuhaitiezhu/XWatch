@@ -13,5 +13,5 @@ void MenuItem::initialize()
 void MenuItem::setBitmap(touchgfx::BitmapId bitmapId)
 {
     image1.setBitmap(touchgfx::Bitmap(bitmapId));
-    image1.invalidate();
+    image1.invalidate();//触发重绘
 }

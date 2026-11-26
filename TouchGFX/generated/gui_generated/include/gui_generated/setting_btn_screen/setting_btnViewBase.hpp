@@ -10,6 +10,7 @@
 #include <touchgfx/widgets/Box.hpp>
 #include <touchgfx/widgets/Image.hpp>
 #include <touchgfx/containers/buttons/Buttons.hpp>
+#include <touchgfx/containers/Slider.hpp>
 
 class setting_btnViewBase : public touchgfx::View<setting_btnPresenter>
 {
@@ -29,6 +30,7 @@ protected:
     touchgfx::Box __background;
     touchgfx::Image image1;
     touchgfx::BoxWithBorderButtonStyle< touchgfx::ClickButtonTrigger >  flexButton1;
+    touchgfx::Slider slider1;
 
 private:
 

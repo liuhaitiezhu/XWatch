@@ -1,19 +1,32 @@
+#include <gui/common/FrontendApplication.hpp>
 #include <gui/screen1_screen/Screen1View.hpp>
 #include <images/BitmapDatabase.hpp>
 
 namespace
 {
-static const touchgfx::BitmapId menuBitmaps[] = {
-    BITMAP_ATMOSPHERIC_PRESSURE_BTN_V2_ID,
-    BITMAP_BATTERY_MONITOR_BTN_V2_ID,
-    BITMAP_BLUETOOTH_SETTINGS_BTN_V2_ID,
-    BITMAP_HEART_RATE_SPO2_BTN_V2_ID,
-    BITMAP_PASSWORD_SETTINGS_BTN_V2_ID,
-    BITMAP_SETTINGS_BTN_V2_ID,
-    BITMAP_SPORT_STEPS_BTN_V2_ID,
-    BITMAP_TEMPERATURE_HUMIDITY_BTN_V2_ID,
-    BITMAP_TIMER_BTN_V2_ID,
+struct MenuEntry
+{
+    touchgfx::BitmapId bitmap;
+    void (FrontendApplication::*open)();
 };
+
+constexpr MenuEntry menuEntries[] = {
+    {BITMAP_ATMOSPHERIC_PRESSURE_BTN_V2_ID, &FrontendApplication::gotoatomospheric_pressureScreenNoTransition},
+    {BITMAP_BATTERY_MONITOR_BTN_V2_ID, &FrontendApplication::gotobattery_monitorScreenNoTransition},
+    {BITMAP_BLUETOOTH_SETTINGS_BTN_V2_ID, &FrontendApplication::gotobuletoothScreenNoTransition},
+    {BITMAP_HEART_RATE_SPO2_BTN_V2_ID, &FrontendApplication::gotoheart_rateScreenNoTransition},
+    {BITMAP_PASSWORD_SETTINGS_BTN_V2_ID, &FrontendApplication::gotopasswordScreenNoTransition},
+    {BITMAP_SETTINGS_BTN_V2_ID, &FrontendApplication::gotosetting_btnScreenNoTransition},
+    {BITMAP_SPORT_STEPS_BTN_V2_ID, &FrontendApplication::gotosport_stepsScreenNoTransition},
+    {BITMAP_TEMPERATURE_HUMIDITY_BTN_V2_ID, &FrontendApplication::gototemperatureScreenNoTransition},
+    {BITMAP_TIMER_BTN_V2_ID, &FrontendApplication::gototimer_btnScreenNoTransition},
+};
+
+const MenuEntry* menuEntryAt(int16_t index)
+{
+    constexpr int16_t count = sizeof(menuEntries) / sizeof(menuEntries[0]);
+    return index >= 0 && index < count ? &menuEntries[index] : nullptr;
+}
 } // namespace
 
 Screen1View::Screen1View() :
@@ -28,52 +41,54 @@ void Screen1View::setupScreen()
     scrollList1.setItemSelectedCallback(scrollList1ItemSelectedCallback);
 }
 
-void Screen1View::tearDownScreen()
+void Screen1View::handleClickEvent(const touchgfx::ClickEvent& event)
 {
-    Screen1ViewBase::tearDownScreen();
+    const auto type = event.getType();
+    if (type == touchgfx::ClickEvent::RELEASED && pressedMenuItem != menuItemAt(event.getX(), event.getY()))
+    {
+        pressedMenuItem = -1;
+    }
+
+    Screen1ViewBase::handleClickEvent(event);
+    // The list may snap to a row when it handles PRESSED.
+    pressedMenuItem = type == touchgfx::ClickEvent::PRESSED ? menuItemAt(event.getX(), event.getY()) : -1;
+}
+
+int16_t Screen1View::menuItemAt(int16_t x, int16_t y)
+{
+    if (!scrollList1.isVisible() || !scrollList1.getAbsoluteRect().intersect(x, y))
+    {
+        return -1;
+    }
+
+    for (int16_t slot = 0; slot < scrollList1ListItems.getNumberOfDrawables(); ++slot)
+    {
+        const MenuItem& item = scrollList1ListItems[slot];
+        if (item.isVisible() && item.getAbsoluteRect().intersect(x, y))
+        {
+            return scrollList1.getItem(slot);
+        }
+    }
+    return -1;
 }
 
 void Screen1View::scrollList1UpdateItem(MenuItem& item, int16_t itemIndex)
 {
-    const int16_t count = static_cast<int16_t>(sizeof(menuBitmaps) / sizeof(menuBitmaps[0]));
-    if (itemIndex >= 0 && itemIndex < count)
+    if (const MenuEntry* entry = menuEntryAt(itemIndex))
     {
-        item.setBitmap(menuBitmaps[itemIndex]);
+        item.setBitmap(entry->bitmap);
     }
 }
 
 void Screen1View::scrollList1ItemSelectedHandler(int16_t itemSelected)
 {
-    switch (itemSelected)
+    if (pressedMenuItem != itemSelected)
     {
-    case 0:
-        application().gotoatomospheric_pressureScreenNoTransition();
-        break;
-    case 1:
-        application().gotobattery_monitorScreenNoTransition();
-        break;
-    case 2:
-        application().gotobuletoothScreenNoTransition();
-        break;
-    case 3:
-        application().gotoheart_rateScreenNoTransition();
-        break;
-    case 4:
-        application().gotopasswordScreenNoTransition();
-        break;
-    case 5:
-        application().gotosetting_btnScreenNoTransition();
-        break;
-    case 6:
-        application().gotosport_stepsScreenNoTransition();
-        break;
-    case 7:
-        application().gototemperatureScreenNoTransition();
-        break;
-    case 8:
-        application().gototimer_btnScreenNoTransition();
-        break;
-    default:
-        break;
+        return;
+    }
+
+    if (const auto* entry = menuEntryAt(itemSelected))
+    {
+        (application().*entry->open)();
     }
 }

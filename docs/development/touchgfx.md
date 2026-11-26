@@ -28,6 +28,8 @@ TouchGFX 负责界面状态、绘制和帧回调。XWatch 的手写代码负责�
 
 华清 `25-1_STM32U575_TouchGFX_Display` 的 `Core/Src/main.c` 用 TIM16 每 20 ms 通知 VSync，随后由 `MX_TouchGFX_Process()` 驱动界面。`TouchGFX/target/TouchGFXHAL.cpp` 的原生绘制回调负责 ILI9341 像素传输。参考的是框架入口和板级传输的分工。XWatch 使用本板的 PB15 硬件 TE、GC9A01 及现有 SPI1 DMA 配置。
 
+启动页的 `Slide East` 在 `TouchGFXHAL::initialize()` 中注册独立的 240 × 240 RGB565 动画缓冲，占用 115200 字节 RAM。手写链接脚本把主帧缓冲和两个绘图临时缓冲放到启动代码清零的 `NOLOAD` 段，烧录镜像省去这些缓冲的全零副本。[HAL](../../TouchGFX/target/TouchGFXHAL.cpp) · [链接脚本](../../cmake/touchgfx-buffers.ld) · [ST Animation Storage](https://support.touchgfx.com/4.24/docs/development/ui-development/touchgfx-engine-features/animation-storage) · [ST 4.26 HAL API](https://support.touchgfx.com/4.26/docs/api/classes/classtouchgfx_1_1_h_a_l#setanimationstorage)
+
 ## 启动页滚动
 
 Designer 生成的启动页把 `image1` 和 `scrollableContainer1` 并列放在页面根容器。此时滚动容器为空，拖动事件没有可移动的内容。[生成页面](../../TouchGFX/generated/gui_generated/src/screen_screen/screenViewBase.cpp) · [ST Scrollable Container](https://support.touchgfx.com/4.26/docs/development/ui-development/ui-components/containers/scrollable-container)
@@ -38,7 +40,15 @@ Designer 生成的启动页把 `image1` 和 `scrollableContainer1` 并列放在�
 
 `Screen1` 中的 `scrollList1` 包含 9 个逻辑条目（`50` 高、`5` 边距），由 Designer 分配 6 个复用的 `MenuItem` 槽位。框架在 `Screen1ViewBase::setupScreen()` 调用 `scrollList1.initialize()` 及滚动复用槽位时，经 `updateItemCallbackHandler` 分发到虚函数 `scrollList1UpdateItem()`。[生成基类](../../TouchGFX/generated/gui_generated/src/screen1_screen/Screen1ViewBase.cpp) · [ST Scroll List](https://support.touchgfx.com/4.26/docs/development/ui-development/ui-components/containers/scroll-list)
 
-手写 `MenuItem::setBitmap()` 向视图层暴露 `image1` 的位图更新与重绘接口，`Screen1View::scrollList1UpdateItem()` 按 `itemIndex`（`0`~`8`）从 `BitmapDatabase` 查表切换对应的 160 × 50 图标位图。同时在 `Screen1View::setupScreen()` 注册 `scrollList1.setItemSelectedCallback()`，点击表项时由 `Screen1View::scrollList1ItemSelectedHandler()` 调用手写 [FrontendApplication](../../TouchGFX/gui/src/common/FrontendApplication.cpp) 中的 9 个 `makeTransition` 跳转函数进入对应子界面，各子界面再通过 Designer 生成的 `flexButton1` 返回 `Screen1`。[MenuItem](../../TouchGFX/gui/src/containers/MenuItem.cpp) · [Screen1View](../../TouchGFX/gui/src/screen1_screen/Screen1View.cpp) · [FrontendApplication](../../TouchGFX/gui/include/gui/common/FrontendApplication.hpp)
+`Screen1View` 用同一张表按 `itemIndex`（`0`~`8`）查找 160 × 50 图标和目标页面。`scrollList1UpdateItem()` 调用 `MenuItem::setBitmap()` 更新复用控件。`setItemSelectedCallback()` 接收列表点选，`FrontendApplication` 通过共用的延迟切屏逻辑进入子页。各子页由 Designer 生成的 `flexButton1` 返回 `Screen1`。[MenuItem](../../TouchGFX/gui/src/containers/MenuItem.cpp) · [Screen1View](../../TouchGFX/gui/src/screen1_screen/Screen1View.cpp) · [FrontendApplication](../../TouchGFX/gui/src/common/FrontendApplication.cpp) · [ST Scroll List](https://support.touchgfx.com/4.26/docs/development/ui-development/ui-components/containers/scroll-list)
+
+`Screen1View` 根据复用控件的屏幕矩形和 `ScrollList::getItem()` 确认按下、松手与选中回调对应同一个逻辑项。点到间距或按下后松在另一个表项上时留在菜单。点击与拖动事件仍由基类分发。[视图实现](../../TouchGFX/gui/src/screen1_screen/Screen1View.cpp) · [ST ScrollList API](https://support.touchgfx.com/4.26/docs/api/classes/classtouchgfx_1_1_scroll_list)
+
+## 屏幕亮度调节
+
+`setting_btnView` 进入时从 `Model` 恢复 `slider1` 的位置，随后注册数值变化回调。滑动时，回调经 `setting_btnPresenter` 更新 `Model`，STM32 固件再调用 `GC9A01_SetBacklightPercent()`。滑块范围沿用 Designer 的 0～100，驱动把低于 5 的值按 5% 输出。开机默认满亮，亮度值在切页后保留到本次关机或复位。[亮度页](../../TouchGFX/gui/src/setting_btn_screen/setting_btnView.cpp) · [ST Slider 回调](https://support.touchgfx.com/4.26/docs/development/ui-development/ui-components/miscellaneous/slider#user-code) · [ST GUI 后端通信](https://support.touchgfx.com/4.26/docs/development/ui-development/touchgfx-engine-features/backend-communication)
+
+背光占空比由 `TIM8_CH3` 的比较值 `CCR3` 控制。首帧成功前和写屏出错时保持关背光，恢复成功时使用已选的占空比。滑块和送屏状态均在同一显示任务中更新。[背光驱动](../../Core/Src/bsp_gc9a01.c) · [屏幕接入](gc9a01-display.md)
 
 ## 后续传感器接入 GUI
 

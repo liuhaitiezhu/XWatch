@@ -82,6 +82,9 @@ set(TouchGFX_Src
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_battery_monitor_btn_v2.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_bluetooth_settings.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_bluetooth_settings_btn_v2.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_brightness_slider_fill.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_brightness_slider_thumb.cpp
+    ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_brightness_slider_track.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_heart_rate_spo2.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_heart_rate_spo2_btn_v2.cpp
     ${CMAKE_SOURCE_DIR}/TouchGFX/generated/images/src/image_password_settings.cpp
