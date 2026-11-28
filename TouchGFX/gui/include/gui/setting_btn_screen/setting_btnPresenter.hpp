@@ -27,9 +27,6 @@ public:
 
     virtual ~setting_btnPresenter() {}
 
-    int getBacklightLevel() const;
-    void setBacklightLevel(int level);
-
 private:
     setting_btnPresenter();
 

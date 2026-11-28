@@ -9,6 +9,7 @@
 | [TouchGFX](touchgfx.md) | ST 官方接入规范、XWatch 的帧处理调用链、TE 同步与帧缓冲区约束 |
 | [GC9A01 屏幕](gc9a01-display.md) | 模组、引脚、SPI/DMA、背光、初始化和故障定位 |
 | [CST816D 触摸](cst816d.md) | 触摸引脚、I2C 寄存器、任务和 TouchGFX 输入接口 |
+| [CH9141 蓝牙](ch9141.md) | USART3 透传、手机接收通道和 `hello` 测试 |
 
 初次显示接入的完整参数来源和测试说明见 [显示接入记录](../display-port.md)。
 

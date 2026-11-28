@@ -63,8 +63,6 @@ static const LCD_InitCommand init_commands[] =
 
 volatile GC9A01_InitStage g_gc9a01_init_stage = GC9A01_INIT_NOT_STARTED;
 static bool lcd_ready;
-static bool backlight_enabled;
-static uint8_t backlight_percent = 100U;
 /* One staging buffer. It is not reused until SPI's EOT completion callback,
  * or a successful blocking abort, has ended the DMA read of this memory. */
 static uint8_t pixel_bytes[GC9A01_WIDTH * 2U * LCD_DMA_ROWS];
@@ -170,32 +168,10 @@ static HAL_StatusTypeDef lcd_begin_pixels(uint16_t x, uint16_t y,
     return status;
 }
 
-static void lcd_apply_backlight(void)
-{
-    uint32_t compare = 0U;
-    if (backlight_enabled && lcd_ready)
-    {
-        const uint32_t reload = __HAL_TIM_GET_AUTORELOAD(&htim8);
-        const uint32_t ticks = ((reload + 1U) * backlight_percent + 50U) / 100U;
-        /* CCR3 is 16-bit. Preserve the existing full-brightness setting. */
-        compare = ticks > reload ? reload : ticks;
-    }
-    __HAL_TIM_SET_COMPARE(&htim8, TIM_CHANNEL_3, compare);
-}
-
 void GC9A01_SetBacklight(bool enabled)
 {
-    backlight_enabled = enabled;
-    lcd_apply_backlight();
-}
-
-void GC9A01_SetBacklightPercent(uint8_t percent)
-{
-    /* Keep the controls visible at the minimum setting. */
-    if (percent < 5U) { percent = 5U; }
-    if (percent > 100U) { percent = 100U; }
-    backlight_percent = percent;
-    lcd_apply_backlight();
+    const uint32_t compare = enabled && lcd_ready ? __HAL_TIM_GET_AUTORELOAD(&htim8) : 0U;
+    __HAL_TIM_SET_COMPARE(&htim8, TIM_CHANNEL_3, compare);
 }
 
 bool GC9A01_IsReady(void)

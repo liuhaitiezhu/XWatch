@@ -1,6 +1,7 @@
 #include "app_freertos.h"
 
 #include "main.h"
+#include "app_bluetooth.h"
 #include "app_display.h"
 #include "bsp_cst816d.h"
 #include "FreeRTOS.h"
@@ -9,6 +10,7 @@
 #define PA6_TASK_STACK_WORDS       256U
 #define TOUCHGFX_TASK_STACK_WORDS  2048U
 #define TOUCH_TASK_STACK_WORDS      384U
+#define BLUETOOTH_TASK_STACK_WORDS  256U
 #define PA6_TOGGLE_PERIOD_MS       3000U
 
 static StackType_t touch_stack[TOUCH_TASK_STACK_WORDS];
@@ -48,6 +50,11 @@ void App_FreeRTOS_Start(void)
 
     (void)xTaskCreateStatic(CST816D_Task, "cst816d", TOUCH_TASK_STACK_WORDS,
                             NULL, tskIDLE_PRIORITY + 1U, touch_stack, &touch_task);
+    if (xTaskCreate(App_Bluetooth_Task, "ch9141", BLUETOOTH_TASK_STACK_WORDS,
+                    NULL, tskIDLE_PRIORITY + 1U, NULL) != pdPASS)
+    {
+        Error_Handler();
+    }
     vTaskStartScheduler();
 
     /* Scheduler startup can return if the Idle/Timer task cannot be created. */

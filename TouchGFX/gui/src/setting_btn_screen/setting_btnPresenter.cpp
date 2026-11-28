@@ -16,13 +16,3 @@ void setting_btnPresenter::deactivate()
 {
 
 }
-
-int setting_btnPresenter::getBacklightLevel() const
-{
-    return model->getBacklightLevel();
-}
-
-void setting_btnPresenter::setBacklightLevel(int level)
-{
-    model->setBacklightLevel(level);
-}

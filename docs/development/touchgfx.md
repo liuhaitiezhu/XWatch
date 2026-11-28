@@ -44,11 +44,11 @@ Designer 生成的启动页把 `image1` 和 `scrollableContainer1` 并列放在�
 
 `Screen1View` 根据复用控件的屏幕矩形和 `ScrollList::getItem()` 确认按下、松手与选中回调对应同一个逻辑项。点到间距或按下后松在另一个表项上时留在菜单。点击与拖动事件仍由基类分发。[视图实现](../../TouchGFX/gui/src/screen1_screen/Screen1View.cpp) · [ST ScrollList API](https://support.touchgfx.com/4.26/docs/api/classes/classtouchgfx_1_1_scroll_list)
 
-## 屏幕亮度调节
+## 固定背光亮度
 
-`setting_btnView` 进入时从 `Model` 恢复 `slider1` 的位置，随后注册数值变化回调。滑动时，回调经 `setting_btnPresenter` 更新 `Model`，STM32 固件再调用 `GC9A01_SetBacklightPercent()`。滑块范围沿用 Designer 的 0～100，驱动把低于 5 的值按 5% 输出。开机默认满亮，亮度值在切页后保留到本次关机或复位。[亮度页](../../TouchGFX/gui/src/setting_btn_screen/setting_btnView.cpp) · [ST Slider 回调](https://support.touchgfx.com/4.26/docs/development/ui-development/ui-components/miscellaneous/slider#user-code) · [ST GUI 后端通信](https://support.touchgfx.com/4.26/docs/development/ui-development/touchgfx-engine-features/backend-communication)
+`setting_btnView` 进入时将 `slider1` 设为最大值并关闭触摸响应，作为固定亮度指示。[亮度页](../../TouchGFX/gui/src/setting_btn_screen/setting_btnView.cpp) · [ST Slider](https://support.touchgfx.com/4.26/docs/development/ui-development/ui-components/miscellaneous/slider)
 
-背光占空比由 `TIM8_CH3` 的比较值 `CCR3` 控制。首帧成功前和写屏出错时保持关背光，恢复成功时使用已选的占空比。滑块和送屏状态均在同一显示任务中更新。[背光驱动](../../Core/Src/bsp_gc9a01.c) · [屏幕接入](gc9a01-display.md)
+首帧成功后，背光驱动将 `TIM8_CH3` 的 `CCR3` 设为 `ARR`。当前两者均为 65535，占空比约为 99.9985%。写屏出错时关闭背光，恢复成功后重新点到最大亮度。[背光驱动](../../Core/Src/bsp_gc9a01.c) · [屏幕接入](gc9a01-display.md)
 
 ## 后续传感器接入 GUI
 

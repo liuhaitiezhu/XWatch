@@ -14,13 +14,9 @@ public:
     }
 
     void tick();
-    int getBacklightLevel() const;
-    void setBacklightLevel(int level);
 protected:
     ModelListener* modelListener;
 
-private:
-    int backlightLevel = 100;
 };
 
 #endif // MODEL_HPP

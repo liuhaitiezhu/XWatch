@@ -331,10 +331,6 @@ int main() {
     assert(packets[5].bytes[10] == uint8_t(mock_framebuffer[240]>>8));
     assert(packets[5].bytes[11] == uint8_t(mock_framebuffer[240]));
     assert(htim8.CCR == 65535 && htim8.ARR == 65535 && htim8.PSC == 0);
-    GC9A01_SetBacklightPercent(0U);
-    assert(htim8.CCR == 3277);
-    GC9A01_SetBacklightPercent(50U);
-    assert(htim8.CCR == 32768);
     reset_trace();
     const int waits_before_empty_frame = notify_calls;
     touchgfx::OSWrappers::signalVSync();
@@ -345,11 +341,9 @@ int main() {
     hal.flushFrameBuffer(touchgfx::Rect(239,239,20,20));
     fail_at=5; hal.backPorchExited();
     assert(htim8.CCR == 0 && g_app_display_status.spi_errors == 1);
-    GC9A01_SetBacklightPercent(25U);
-    assert(htim8.CCR == 0);
     reset_trace(); hal.backPorchExited();
     expect_window(239,239,239,239);
-    assert(packets[5].bytes.size() == 2 && htim8.CCR == 16384);
+    assert(packets[5].bytes.size() == 2 && htim8.CCR == htim8.ARR);
     reset_trace(); hal.flushFrameBuffer(touchgfx::Rect(300,300,10,10));
     hal.backPorchExited(); assert(packets.empty());
     lcd.stride=479; hal.flushFrameBuffer(touchgfx::Rect(0,0,1,1));
